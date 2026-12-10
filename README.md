@@ -89,6 +89,13 @@ Samostatná stránka: používateľ vyberie obec, účel textu, kapitoly a rozsa
 pre AI (napr. sprievodná správa projektu). Zoznam obcí `obce.json` (kód, okres, približné ťažisko,
 orientačná výmera) je odvodený z číselníka ŠÚ SR a Eurostat LAU.
 
+## Študijný sprievodca ZVO (docs/skuska-zvo/)
+
+Ilustrovaný sprievodca 42 otázkami na skúšku zo Zásobovania vodou a odkanalizovania (KKP 2026/2027): odpoveď
+v skratke, animovaná alebo interaktívna schéma, fotky z praxe a rámček „Zapamätaj si“. Režim skúšania skryje
+odpovede, zvládnuté otázky sa dajú označiť (ukladá sa len v prehliadači). Samostatná statická stránka bez knižníc,
+podrobnosti a zoznam fotiek s licenciami sú v `docs/skuska-zvo/README.md`.
+
 ## Web na vlastnom počítači
 
 ```bat
@@ -106,4 +113,5 @@ Web bude na adrese https://simonsl-code.github.io/voda-a-krajina/
 Podrobne na stránke `docs/zdroje.html`. Kód: licencia MIT. Odvodené dáta v `docs/data/`:
 CC BY 4.0 s uvedením pôvodných zdrojov. Leaflet: BSD-2-Clause (`docs/vendor/leaflet/LICENSE`).
 PptxGenJS 4.0.1: MIT (`docs/vendor/pptxgenjs/LICENSE`, obsahuje JSZip – MIT/GPL-3.0).
+Fotky v sprievodcovi ZVO: Wikimedia Commons, autor a licencia pri každej fotke (`docs/skuska-zvo/README.md`).
 Údaje o vodných elektrárňach: Slovenské elektrárne, a.s., Energetická politika SR 2013 (príloha 15), gabcikovo.gov.sk, SVP, š. p., TASR, ÚRSO – podrobne v `docs/zdroje.html#vodne-diela`.
