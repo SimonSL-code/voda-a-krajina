@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zásobovanie vodou a odkanalizovanie</title>
+<meta name="claude:search" content="Ilustrovaný študijný sprievodca na skúšku zo zásobovania vodou a odkanalizovania so 42 vypracovanými otázkami. Každá otázka má odpoveď v skratke, animovanú alebo interaktívnu schému v reze, fotky z praxe z Wikimedia Commons a rámček na zapamätanie. Režim skúšania skryje odpovede, dá sa vyhľadávať a označovať zvládnuté otázky. Pripomína technický atlas alebo skriptá o čerpadlách, úprave vody, vodojemoch, kanalizácii a čistiarňach.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study, calm and technical, the diagrams do the talking
+   IDEA an engineer's illustrated plate book: numbered plates, sections with hatched soil, concrete and water
+   PICTURE "cesta vody" long section from the well to the river; every question gets its own working plate
+   COLOUR white ground, ink #142029, water blue #0a6cb4 (water supply), umber #8a5a2c (sewerage), signal red for warnings and "on"
+   TYPE Barlow Semi Condensed (technical lettering) + Source Sans 3
+   LAYOUT title, then the full-width section picture; sticky toolbar; per question short answer, plate left, notes right; phone one column */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1519);--ink:light-dark(#142029,#e3ebf0);--mut:light-dark(#56656f,#9aabb5);--line:light-dark(#d5dde3,#2d3a45);--pan:light-dark(#f3f6f8,#161f26);--sky:light-dark(#e6f1fa,#12202b);
+--w:light-dark(#0a6cb4,#5aaef0);--wf:light-dark(#9fd0f2,#1f5a86);--wl:light-dark(#dcefff,#173a54);--bw:light-dark(#0a5c9c,#0d3b5e);
+--s:light-dark(#8a5a2c,#d29d68);--sf:light-dark(#c9a47c,#7a5634);--sl:light-dark(#6e4d2e,#b88a5c);--bs:light-dark(#6f4723,#4f3319);--mix:light-dark(#a9a48a,#6d6850);
+--acc:light-dark(#d43a1f,#ff6a50);--accl:light-dark(#fde2da,#4a1e15);
+--soil:light-dark(#efe4cf,#2c261f);--soilh:light-dark(#cdb894,#57493a);--sand:light-dark(#f5ebd5,#352e25);--clay:light-dark(#dccab2,#45392e);--aq:light-dark(#d4eaf9,#173750);
+--conc:light-dark(#d0d5da,#46505a);--pipe:light-dark(#8e9aa4,#66737e);--gr:light-dark(#5b9a37,#71b24a);--air:light-dark(#ffffff,#e6eef3);
+--pc:var(--w);--pb:var(--bw)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:12px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 'Source Sans 3',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4,.qn,.seg button,.kn,.rv,.chip,.qnav a{font-family:'Barlow Semi Condensed','Arial Narrow',system-ui,sans-serif}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(16px,4vw);padding-right:max(16px,4vw)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+.top{padding-top:clamp(24px,4vw,46px)}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0 0 12px;font-weight:700;text-wrap:balance}
+.lede{max-width:66ch;margin:0 0 20px;color:var(--mut);font-size:18px}
+.hero{border:0!important;border-radius:0!important;padding:0!important;background:var(--sky)!important;overflow-x:auto}
+.hero svg{display:block;width:100%;min-width:860px;height:auto}
+.hero .t{stroke:var(--sky)}
+.stations{display:flex;flex-wrap:wrap;gap:8px;padding-top:14px;padding-bottom:24px}
+.chip{display:inline-flex;gap:7px;align-items:center;min-height:40px;padding:6px 13px;border:1.5px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-size:15.5px;font-weight:600}
+.chip b{color:var(--w)}.chip.pk b{color:var(--s)}
+.chip:hover,.chip:focus-visible{border-color:var(--ink)}
+</style>
+<style>
+.tbar{background:var(--bg);border-block:1px solid var(--line);z-index:5}
+@media (min-width:900px){.tbar{position:sticky;top:0;background:color-mix(in srgb,var(--bg) 93%,transparent);backdrop-filter:blur(8px)}html{scroll-padding-top:150px}}
+.barin{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding-top:10px}
+.seg{display:inline-flex;flex-wrap:wrap;border:1.5px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{min-height:42px;padding:6px 15px;border:0;background:transparent;color:var(--ink);font-size:16px;font-weight:600;cursor:pointer}
+.seg button+button{border-left:1.5px solid var(--line)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.seg button:focus-visible,.kn:focus-visible,.rv:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+#q{font:inherit;font-size:16px;min-height:42px;padding:6px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:min(330px,100%)}
+.srch{flex:1 1 220px;max-width:330px}
+.qc{font-size:15px;color:var(--mut)}
+.prog{display:flex;align-items:center;gap:10px;margin-left:auto;font-weight:600;white-space:nowrap}
+.pb{width:120px;height:8px;border-radius:9px;background:var(--line);overflow:hidden}.pb i{display:block;height:100%;width:0;background:var(--w);transition:width .3s}
+.qnav{display:flex;flex-direction:column;gap:6px;padding-block:8px 10px}
+.qnav .qr{display:flex;gap:5px;overflow-x:auto;scrollbar-width:thin;padding-bottom:2px}
+.qnav a{flex:none;display:grid;place-items:center;min-width:32px;height:32px;padding:0 4px;border-radius:8px;border:1.5px solid var(--line);text-decoration:none;color:var(--ink);font-size:15px;font-weight:600}
+.qnav a.pl{border:0;padding:0 8px 0 0;min-width:8.6em;justify-items:start;color:var(--w)}
+.qnav .pk a.pl{color:var(--s)}
+.qnav a.ok{background:var(--w);border-color:var(--w);color:var(--bg)}
+.qnav .pk a.ok{background:var(--s);border-color:var(--s)}
+.hint{margin:0 auto;padding-top:10px;color:var(--mut);font-size:15px}
+</style>
+<style>
+.part{padding-bottom:20px}.part.hid,.q.hid{display:none}
+.pk{--pc:var(--s);--pb:var(--bs)}
+.ph{background:var(--pb);color:#fff;padding-block:clamp(26px,4vw,44px);margin-top:28px}
+.ph h2{font-size:clamp(30px,4vw,44px);line-height:1.05;margin:0 0 8px;letter-spacing:-.01em}
+.ph p{margin:0;max-width:70ch;font-size:17.5px;opacity:.93}
+.q{padding-block:30px;border-bottom:1px solid var(--line)}
+.qh{display:flex;gap:14px;align-items:flex-start}
+.qn{flex:none;width:46px;height:46px;border-radius:12px;background:var(--pb);color:#fff;display:grid;place-items:center;font-size:24px;font-weight:700}
+.qh h3{font-size:clamp(21px,2.5vw,26px);line-height:1.18;margin:6px 0 0;flex:1;font-weight:700;text-wrap:balance}
+.kn,.rv{flex:none;min-height:42px;padding:6px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font-size:15.5px;font-weight:600;cursor:pointer}
+.kn[aria-pressed=true]{background:var(--pc);border-color:var(--pc);color:var(--bg)}
+.kn[aria-pressed=true]::before{content:"✓ "}
+.rv{display:none}
+body.quiz .rv{display:inline-flex;margin:14px 0 0 60px}
+body.quiz .q:not(.open) .ans{display:none}
+.sh{font-size:19px;line-height:1.5;margin:14px 0 20px;max-width:80ch}
+.cols{display:grid;gap:20px 36px}
+@media (min-width:1000px){.cols{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}.cols>figure{position:sticky;top:150px;align-self:start}}
+figure{margin:0}
+.fig{background:var(--pan);border:1px solid var(--line);border-radius:12px;padding:10px}
+.fig .sc{overflow-x:auto}
+.fig .sc+.sc{margin-top:6px;border-top:1px solid var(--line);padding-top:6px}
+.fig svg{display:block;width:100%;height:auto;min-width:500px}
+figcaption{font-size:14.5px;color:var(--mut);margin-top:8px;max-width:70ch}
+.err{color:var(--acc);margin:10px}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:end;padding:10px 2px 2px}
+.rg{display:grid;gap:0;flex:1 1 210px;font-size:15px}
+.rg input{width:100%;height:34px;accent-color:var(--pc);cursor:pointer}
+.out{font-size:15.5px;padding:8px 2px 2px;min-height:2.4em}
+.out p{margin:6px 0 0}.warn{color:var(--acc);font-weight:600}
+.rows{display:grid;gap:6px;margin:4px 0 8px}
+.row{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) 4.4em;gap:10px;align-items:center;font-size:15px}
+.row .bar{height:10px;border-radius:6px;background:var(--line);overflow:hidden}.row .bar i{display:block;height:100%;background:var(--pc)}
+.row b{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tx h4{font-size:19px;line-height:1.2;margin:20px 0 6px}.tx h4:first-child{margin-top:2px}
+.tx ul,.tx ol{padding-left:22px;margin:6px 0 12px}.tx li{margin:4px 0}
+.tx p{margin:8px 0}
+.mem{border:1.5px solid var(--pc);border-radius:12px;padding:12px 16px;margin-top:18px;background:var(--bg)}
+.mem strong{display:block;font-family:'Barlow Semi Condensed',sans-serif;font-size:17px;color:var(--pc);margin-bottom:2px}
+.note{font-size:14.5px;color:var(--mut)}
+.tw2{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:'Barlow Semi Condensed',sans-serif;font-size:15.5px;font-weight:700}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.mini tr.sel td{background:var(--accl)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px;padding:0;list-style:none}
+.chips li{margin:0;padding:4px 10px;border-radius:8px;background:var(--pan);border:1px solid var(--line);font-size:15px}
+.foot{padding-block:28px 48px;color:var(--mut);font-size:14.5px}
+@media (max-width:600px){table{font-size:14px}th,td{padding:6px 5px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flex;gap:12px;border:0;padding:2px 0}.stack td::before{content:attr(data-l);flex:none;width:7.5em;font-weight:600}body.quiz .rv{margin-left:0}.qh{flex-wrap:wrap}.qh h3{flex-basis:calc(100% - 64px)}.kn{margin-left:60px}.sh{font-size:18px}figure figcaption::before{content:"Schéma sa dá posúvať do strany. ";font-weight:600}}
+</style>
+<style>
+/* schémy */
+.t{font-family:'Barlow Semi Condensed','Arial Narrow',sans-serif;font-size:14px;font-weight:500;fill:var(--ink);paint-order:stroke;stroke:var(--pan);stroke-width:3.5px;stroke-linejoin:round}
+.tb{font-weight:700}.tl{font-size:16px}.tx2{font-size:19px}.ts{font-size:12.5px}.tm{text-anchor:middle}.te{text-anchor:end}
+.tw{fill:var(--w)}.ta{fill:var(--acc)}.nh{stroke:none}.tiw{fill:#fff;stroke:none}
+.k{fill:none;stroke:var(--ink);stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+.k2{fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
+.km{fill:none;stroke:var(--mut);stroke-width:1.2}.dsh{stroke-dasharray:6 5}
+.wls{fill:none;stroke:var(--w);stroke-width:2}.grid{stroke:var(--line);stroke-width:1}
+.pp{fill:none;stroke:var(--pipe);stroke-width:10;stroke-linecap:round;stroke-linejoin:round}
+.pp6{fill:none;stroke:var(--pipe);stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+.fw,.fs,.fk{fill:none;stroke-width:3;stroke-dasharray:6 10;stroke-linecap:round;animation:fl 1s linear infinite}
+.fw{stroke:var(--w)}.fs{stroke:var(--s)}.fk{stroke:var(--ink);stroke-width:2}
+@keyframes fl{to{stroke-dashoffset:-32}}
+.gl{fill:none;stroke:var(--gr);stroke-width:3;stroke-linecap:round}
+.rd{stroke:var(--w);stroke-width:1.6;stroke-linecap:round}
+.wl{fill:var(--wl)}.wf{fill:var(--wf)}.aqf{fill:url(#pAq)}.sf{fill:var(--sf)}.slf{fill:var(--sl)}.soil{fill:url(#pSoil)}.sand{fill:url(#pSand)}.grav{fill:url(#pGrav)}.clay{fill:url(#pClay)}.cn{fill:url(#pConc)}.res{fill:url(#pRes)}
+.bgf{fill:var(--bg)}.inkf{fill:var(--ink)}.mutf{fill:var(--mut)}.accf{fill:var(--acc)}.accl{fill:var(--accl)}.wsf{fill:var(--w)}.ssf{fill:var(--s)}.grf{fill:var(--gr)}.linef{fill:var(--line)}
+.airf{fill:var(--air);stroke:var(--w);stroke-width:1}.sfl{fill:var(--sf);fill-opacity:.35}.sfl2{fill:var(--sf);fill-opacity:.6}.mixf{fill:var(--mix)}
+.fat{fill:light-dark(#ecdca8,#8a7a45)}.fatd{fill:light-dark(#d9bb62,#c9ad5e)}.bact{fill:var(--s)}.sun{fill:light-dark(#efb23a,#e0a63c)}
+.uv{fill:light-dark(#9b6bd6,#b593e8);animation:glow 1.1s ease-in-out infinite alternate}@keyframes glow{from{opacity:.35}to{opacity:1}}
+.pcl{fill:var(--sf);stroke:var(--sl);stroke-width:1.2}.minus{stroke:#fff;stroke-width:1.8;fill:none}.ion{fill:var(--w)}.plus{stroke:#fff;stroke-width:1.2;fill:none}
+.num{fill:var(--bg);stroke:var(--ink);stroke-width:1.5}
+.plt{fill:none;stroke:var(--acc);stroke-width:2.4;stroke-linejoin:round}
+.needle{stroke:var(--acc);stroke-width:3;stroke-linecap:round}
+.lamp{fill:var(--line);stroke:var(--ink);stroke-width:1.2}.lamp.lon{fill:var(--acc)}
+.bep{fill:var(--wl)}.sys{fill:none;stroke:var(--w);stroke-width:2.8;stroke-linejoin:round}.fade{opacity:.28}
+.bar{fill:var(--line)}.cur{stroke:var(--acc);stroke-width:2}
+.pband{fill:var(--wl);opacity:.55}.pband2{fill:var(--line);opacity:.4}
+.zline{fill:none;stroke:var(--acc);stroke-width:2.2;stroke-dasharray:6 4}
+.stor{fill:var(--accl)}
+.okr{fill:var(--wl);stroke:var(--line);stroke-width:1.2}.okr.on{fill:var(--accl);stroke:var(--acc)}
+.pick{cursor:pointer}
+.weir{stroke:var(--ink);stroke-width:5}.grate{stroke:var(--ink);stroke-width:5;stroke-dasharray:4 3;fill:none}
+.man{fill:var(--mut);stroke:var(--mut);stroke-width:8;stroke-linecap:round;stroke-linejoin:round}.man path{fill:none}
+.pop{transform-box:fill-box;transform-origin:center;animation:pop .45s cubic-bezier(.3,1.6,.6,1) both}@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+.arrd{fill:var(--s)}
+.sl2{fill:none;stroke:var(--sl);stroke-width:3}.sl3{fill:none;stroke:var(--sl);stroke-width:5;opacity:.85}
+.belt,.belt2{fill:none;stroke-width:2;stroke-dasharray:8 4;animation:fl 1.2s linear infinite}.belt{stroke:var(--ink)}.belt2{stroke:var(--mut)}
+.vap{fill:none;stroke:var(--mut);stroke-width:1.6;stroke-linecap:round;animation:vap 2s ease-in-out infinite}
+@keyframes vap{0%{opacity:0;transform:translateY(6px)}50%{opacity:1}100%{opacity:0;transform:translateY(-6px)}}
+.memb{stroke:var(--ink);stroke-width:5}
+.skim{animation:skim 2s linear infinite}@keyframes skim{to{transform:translateX(40px)}}
+.cable{stroke:var(--ink)}
+.bo .atsf{opacity:.12;animation:none}.bo .atsd{display:none}.bo .cable{stroke-dasharray:3 5;opacity:.4}.boX{display:none}.bo .boX{display:inline}
+.k1:not(.sysJ) .mj,.k1:not(.sysD) .md,.k1:not(.rain) .rn{display:none}
+.k7.mBon .mA,.k7:not(.mBon) .mB{display:none}
+.hA,.hB{fill:none;stroke-width:2.8}.hA{stroke:var(--ink)}.hB{stroke:var(--w)}.k7:not(.mBon) .hB,.k7.mBon .hA{opacity:.22}
+.k7:not(.mBon) .sew{stroke-width:5}
+.k12.nowall .wallg,.k12.nowall .stay,.k12:not(.nowall) .esc{display:none}
+.lk{cursor:pointer}.lk:hover .t{fill:var(--acc)}.lk:hover .lkb{stroke:var(--acc);stroke-width:2}
+.fig:not(.on) *{animation-play-state:paused!important}
+</style>
+<style>
+/* fotky z praxe (Wikimedia Commons) */
+.fot{margin-top:26px;padding-top:16px;border-top:1px dashed var(--line)}
+.foh{font-family:'Barlow Semi Condensed',sans-serif;font-weight:600;font-size:17px;color:var(--pc);margin:0 0 10px}
+.fos{display:flex;flex-wrap:wrap;gap:18px 24px;align-items:flex-start}
+figure.fo{--h:270px;margin:0;width:max(260px, calc(var(--h) * var(--r)));max-width:100%}
+.fo-i{display:inline-block;vertical-align:top;max-width:100%;border-radius:10px;overflow:hidden;background:var(--pan);outline:1px solid var(--line);outline-offset:-1px}
+.fo-i img{display:block;height:var(--h);width:calc(var(--h) * var(--r));max-width:100%;object-fit:cover;transition:transform .4s ease}
+.fo-i:hover img{transform:scale(1.03)}
+.fo-fb{display:none}
+figure.fo figcaption{margin-top:8px;font-size:14px;line-height:1.45;max-width:none;color:var(--ink)}
+figure.fo figcaption::before{content:none}
+.fcr{display:block;margin-top:3px;font-size:12.5px;color:var(--mut)}
+.fcr a{white-space:nowrap;color:inherit;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:2px}
+.fcr a:hover{text-decoration-color:currentColor}
+figure.fo.fail{width:auto;flex:1 1 280px}
+figure.fo.fail .fo-i{display:none}
+figure.fo.fail .fo-fb{display:flex;align-items:center;min-height:56px;padding:12px 16px;border:1.5px dashed var(--line);border-radius:10px;color:var(--w);font-weight:600;text-decoration:none;background:var(--pan)}
+@media (max-width:600px){figure.fo{width:100%;min-width:0}.fo-i{display:block}.fo-i img{width:100%;height:auto;aspect-ratio:var(--r);max-height:72vh;object-fit:contain}}
+@media (prefers-reduced-motion:reduce){.fo-i img{transition:none}.fo-i:hover img{transform:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<pattern id="pSoil" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="var(--soil)"/><path d="M0 14L14 0" stroke="var(--soilh)" stroke-width="1"/></pattern>
+<pattern id="pSand" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="var(--sand)"/><circle cx="2" cy="3" r="1" fill="var(--soilh)"/><circle cx="7" cy="7.5" r="1" fill="var(--soilh)"/></pattern>
+<pattern id="pGrav" width="18" height="16" patternUnits="userSpaceOnUse"><rect width="18" height="16" fill="var(--sand)"/><circle cx="5" cy="5" r="3.2" fill="none" stroke="var(--soilh)" stroke-width="1.2"/><circle cx="13" cy="11.5" r="3.6" fill="none" stroke="var(--soilh)" stroke-width="1.2"/></pattern>
+<pattern id="pAq" width="18" height="16" patternUnits="userSpaceOnUse"><rect width="18" height="16" fill="var(--aq)"/><circle cx="5" cy="5" r="3.2" fill="none" stroke="var(--soilh)" stroke-width="1.1"/><circle cx="13" cy="11.5" r="3.6" fill="none" stroke="var(--soilh)" stroke-width="1.1"/></pattern>
+<pattern id="pClay" width="16" height="8" patternUnits="userSpaceOnUse"><rect width="16" height="8" fill="var(--clay)"/><path d="M1 4H9" stroke="var(--soilh)" stroke-width="1.2"/></pattern>
+<pattern id="pConc" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="var(--conc)"/><circle cx="3" cy="4" r=".9" fill="var(--mut)"/><circle cx="9" cy="9" r=".8" fill="var(--mut)"/><path d="M7 2l2 2h-3z" fill="var(--mut)"/></pattern>
+<pattern id="pRes" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="var(--accl)"/><path d="M0 0V8" stroke="var(--acc)" stroke-width="1.6" opacity=".55"/></pattern>
+<marker id="aK" viewBox="0 0 10 10" refX="8.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="var(--ink)"/></marker>
+<marker id="aW" viewBox="0 0 10 10" refX="8.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="var(--w)"/></marker>
+<marker id="aS" viewBox="0 0 10 10" refX="8.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="var(--s)"/></marker>
+</defs></svg>
+
+<header class="top">
+  <div class="wrap">
+    <h1>Zásobovanie vodou a odkanalizovanie</h1>
+    <p class="lede">Ilustrovaný sprievodca ku skúške KKP 2026/2027. Všetkých 42 otázok, ku každej odpoveď v skratke, pohyblivá alebo interaktívna schéma a rámček na zapamätanie. Klikni na časť schémy a skočíš na otázky, ktoré sa jej týkajú.</p>
+  </div>
+  <div class="fig hero" data-d="hero"></div>
+  <nav class="wrap stations" aria-label="Časti systému a otázky k nim">
+    <a class="chip" href="#v16">Studňa <b>V16</b></a>
+    <a class="chip" href="#v1">Čerpadlá a ATS <b>V1–V8</b></a>
+    <a class="chip" href="#v9">Úprava vody <b>V9–V13, V17–V22</b></a>
+    <a class="chip" href="#v14">Vodojem <b>V14–V15</b></a>
+    <a class="chip pk" href="#k1">Stoková sieť a dážď <b>K1–K9</b></a>
+    <a class="chip pk" href="#k10">Odľahčovacia komora <b>K10, K12</b></a>
+    <a class="chip pk" href="#k11">Uličné vpuste <b>K11</b></a>
+    <a class="chip pk" href="#k13">Čistiareň <b>K13–K16</b></a>
+    <a class="chip pk" href="#k17">Kal <b>K17–K20</b></a>
+  </nav>
+</header>
+
+<div class="tbar">
+  <div class="wrap">
+    <div class="barin">
+      <div class="seg" id="mode" role="group" aria-label="Režim"><button type="button" data-v="learn" aria-pressed="true">Učenie</button><button type="button" data-v="quiz" aria-pressed="false">Skúšanie</button></div>
+      <label class="srch" for="q"><span class="vh">Hľadať</span><input id="q" type="search" placeholder="Hľadať pojem, napr. flokulácia" autocomplete="off"></label>
+      <span id="qc" class="qc" aria-live="polite"></span>
+      <div class="prog"><span id="pTxt">Viem 0 z 42</span><div class="pb"><i id="pBar"></i></div></div>
+    </div>
+    <nav id="qnav" class="qnav" aria-label="Zoznam otázok"></nav>
+  </div>
+</div>
+<div class="wrap"><p id="modeHint" class="hint">Všetky odpovede sú viditeľné. Na precvičenie prepni na Skúšanie.</p></div>
+
+<main>
+<section class="part pa" id="vodarenstvo">
+<div class="ph"><div class="wrap"><h2>Časť vodárenstvo</h2><p>22 otázok: čerpadlá a automatická tlaková stanica, úprava vody, vodojemy a studne.</p></div></div>
+<div class="wrap">
+
+<article class="q" id="v1" data-t="odstredive ponorne vrtne objemove hydrodynamicke lopatkove davkovacie">
+<div class="qh"><span class="qn">1</span><h3>Druhy čerpadiel používané v zásobovaní pitnou vodou</h3><button type="button" class="kn" aria-pressed="false">Viem to</button></div>
+<button type="button" class="rv">Ukáž odpoveď</button>
+<div class="ans">
+<p class="sh">Vo vodárenstve sa používajú hlavne <b>hydrodynamické (lopatkové) čerpadlá</b>, najmä <b>odstredivé</b>, vo vrtoch <b>ponorné</b>. <b>Hydrostatické (objemové)</b> čerpadlá slúžia najmä na presné dávkovanie chemikálií.</p>
+<div class="cols">
+<figure><div class="fig" data-d="v1"></div><figcaption>Vľavo odstredivé čerpadlo spredu: obežné koleso roztočí vodu a odstredivá sila ju vrhne do špirálovej skrine a do výtlaku. Vpravo ponorné čerpadlo vo vrte: motor je dole, voda vstupuje sacím košom.</figcaption></figure>
+<div class="tx">
+<h4>Rozdelenie</h4>
+<ul>
+<li><b>Hydrodynamické (lopatkové)</b> – energiu dodáva rotujúce obežné koleso.
+<ul><li>odstredivé (radiálne): jednostupňové aj viacstupňové (článkové)</li><li>diagonálne a axiálne (vrtuľové): veľký prietok, malá dopravná výška</li><li>ponorné vrtné: motor aj čerpadlo sú vo vrte pod hladinou</li><li>v čerpacích staniciach a ATS aj suché, monoblokové a in-line čerpadlá</li></ul></li>
+<li><b>Hydrostatické (objemové)</b> – piest alebo membrána vytláča stály objem.
+<ul><li>piestové, membránové, zubové, vretenové</li><li>v úprave vody: dávkovanie koagulantu, chlóru a iných chemikálií</li></ul></li>
+<li><b>Ostatné</b> – hydraulický baran (trkač), mamutka (airlift) pri čerpacích skúškach a čistení vrtov, ejektor.</li>
+</ul>
+<div class="mem"><strong>Zapamätaj si</strong>Pitná voda: <b>odstredivé</b> čerpadlá v čerpacej stanici a <b>ponorné</b> vo vrte. Objemové čerpadlá = <b>dávkovanie</b> chemikálií.</div>
+</div></div><div class="fot"><p class="foh">Ako to vyzerá v skutočnosti</p><div class="fos"><figure class="fo" style="--r:2.6"><a class="fo-i" href="https://commons.wikimedia.org/wiki/File:Pump_Impellers-1.jpg" target="_blank" rel="noopener"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Pump_Impellers-1.jpg/960px-Pump_Impellers-1.jpg" data-alt="https://commons.wikimedia.org/wiki/Special:FilePath/Pump_Impellers-1.jpg?width=960" alt="Tri obežné kolesá čerpadiel položené vedľa seba" loading="lazy" decoding="async"></a><a class="fo-fb" href="https://commons.wikimedia.org/wiki/File:Pump_Impellers-1.jpg" target="_blank" rel="noopener">Fotka sa tu nenačítala, otvoriť ju na Wikimedia Commons ↗</a><figcaption>Obežné kolesá čerpadiel, zľava: axiálne (vrtuľové), diagonálne a radiálne (odstredivé). <span class="fcr">Foto: Meisam · <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener license">CC BY-SA 3.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Pump_Impellers-1.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></span></figcaption></figure></div></div></div></article>
+
+<article class="q" id="v2" data-t="prietok dopravna vyska manometricka geodeticka straty prikon ucinnost otacky npsh kavitacia sacia vyska">
+<div class="qh"><span class="qn">2</span><h3>Aké sú základné hydraulické parametre čerpacieho systému?</h3><button type="button" class="kn" aria-pressed="false">Viem to</button></div>
+<button type="button" class="rv">Ukáž odpoveď</button>
+<div class="ans">
+<p class="sh">Prietok <b>Q</b>, dopravná výška <b>H</b> (geodetická výška + straty), príkon <b>P</b>, účinnosť <b>η</b>, otáčky <b>n</b> a kavitačná rezerva <b>NPSH</b>. Spolu ich ukazuje charakteristika čerpadla a charakteristika potrubia.</p>
+<div class="cols">
+<figure><div class="fig" data-d="v2"></div><figcaption>Čerpadlo musí vodu zdvihnúť o geodetickú výšku Hg a navyše prekonať straty v saní aj vo výtlaku.</figcaption></figure>
+<div class="tx">
+<div class="tw2"><table class="stack"><thead><tr><th>Parameter</th><th>Jednotka</th><th>Čo znamená</th></tr></thead><tbody>
+<tr><td data-l="Parameter">Prietok Q</td><td data-l="Jednotka">l/s, m³/h</td><td data-l="Význam">objem vody za čas</td></tr>
+<tr><td data-l="Parameter">Dopravná výška H</td><td data-l="Jednotka">m</td><td data-l="Význam">H = Hg + Σhz</td></tr>
+<tr><td data-l="Parameter">Geodetická výška Hg</td><td data-l="Jednotka">m</td><td data-l="Význam">rozdiel hladín: sacia Hgs + výtlačná Hgv</td></tr>
+<tr><td data-l="Parameter">Straty Σhz</td><td data-l="Jednotka">m</td><td data-l="Význam">trenie po dĺžke a miestne straty</td></tr>
+<tr><td data-l="Parameter">Príkon P</td><td data-l="Jednotka">kW</td><td data-l="Význam">P = ρ·g·Q·H / η</td></tr>
+<tr><td data-l="Parameter">Účinnosť η</td><td data-l="Jednotka">–</td><td data-l="Význam">podiel užitočného výkonu z príkonu</td></tr>
+<tr><td data-l="Parameter">Otáčky n</td><td data-l="Jednotka">min⁻¹</td><td data-l="Význam">menia charakteristiku čerpadla</td></tr>
+<tr><td data-l="Parameter">NPSH</td><td data-l="Jednotka">m</td><td data-l="Význam">rezerva proti kavitácii na saní</td></tr>
+</tbody></table></div>
+<p><b>Príklad:</b> Q = 20 l/s, H = 50 m, η = 0,7 → P = 1000 · 9,81 · 0,020 · 50 / 0,7 ≈ <b>14 kW</b>.</p>
+<div class="mem"><strong>Zapamätaj si</strong><b>H = Hg + straty</b>, nie len výška zdvihu. Sacia výška je teoreticky max. 10,33 m, prakticky asi 6–7 m.</div>
+</div></div></div></article>
+
+<article class="q" id="v3" data-t="pracovny bod charakteristika cerpadla potrubia priesecnik ucinnost bep frekvencny menic skrtenie">
+<div class="qh"><span class="qn">3</span><h3>Definujte pojem pracovný bod čerpadla</h3><button type="button" class="kn" aria-pressed="false">Viem to</button></div>
+<button type="button" class="rv">Ukáž odpoveď</button>
+<div class="ans">
+<p class="sh">Pracovný bod je <b>priesečník charakteristiky čerpadla (Q–H) s charakteristikou potrubia</b> H = Hg + k·Q². Určuje, aký prietok a dopravnú výšku čerpadlo v danom systéme naozaj dodá. Má ležať v oblasti najvyššej účinnosti.</p>
+<div class="cols">
+<figure><div class="fig" data-d="v3"></div><figcaption>Posúvaj geodetickú výšku a odpor potrubia: pracovný bod sa posúva po krivke čerpadla.</figcaption></figure>
+<div class="tx">
+<ul>
+<li><b>Krivka čerpadla klesá</b>: čím väčší prietok, tým menšiu výšku čerpadlo vyvinie.</li>
+<li><b>Krivka potrubia stúpa</b>: začína na Hg (pri Q = 0) a rastie so stratami úmerne Q².</li>
+<li>Čerpadlo môže pracovať <b>len v bode</b>, kde sa obe krivky stretnú.</li>
+</ul>
+<h4>Ako pracovný bod posunúť</h4>
+<ul><li>zmena otáčok frekvenčným meničom – najúspornejšie</li><li>škrtenie armatúrou – krivka potrubia sa zostrmí, energia sa stráca</li><li>zmena priemeru obežného kolesa</li><li>zmena hladín (Hg)</li></ul>
+<div class="mem"><strong>Zapamätaj si</strong>Pracovný bod = <b>krivka čerpadla ∩ krivka potrubia</b>, ideálne pri najvyššej účinnosti.</div>
+</div></div></div></article>
+
+<article class="q" id="v4" data-t="paralelna prevadzka cerpadiel suhrnna charakteristika spolocne vytlacne potrubie seriova">
+<div class="qh"><span class="qn">4</span><h3>Čo znamená paralelná prevádzka čerpadiel?</h3><button type="button" class="kn" aria-pressed="false">Viem to</button></div>
+<button type="button" class="rv">Ukáž odpoveď</button>
+<div class="ans">
+<p class="sh">Dve alebo viac čerpadiel čerpá <b>do spoločného výtlačného potrubia</b>. Ich prietoky sa <b>sčítajú pri rovnakej dopravnej výške</b>. Celkový prietok je však menší ako súčet prietokov samostatne bežiacich čerpadiel, lebo s prietokom rastú straty.</p>
+<div class="cols">
+<figure><div class="fig" data-d="v4"></div><figcaption>Prepni 1 a 2 čerpadlá a zmeň strmosť krivky potrubia. Červený bod je aktuálny pracovný bod.</figcaption></figure>
+<div class="tx">
+<ul>
+<li>Súhrnná krivka vznikne tak, že sa pri každej výške H sčítajú prietoky čerpadiel.</li>
+<li>Pracovný bod je priesečník súhrnnej krivky s krivkou potrubia.</li>
+<li>Každé čerpadlo v paralelnej prevádzke dodá menej, ako keby bežalo samo.</li>
+<li>Najväčší zisk je pri plochej krivke potrubia (malé straty).</li>
+</ul>
+<h4>Kedy sa používa</h4>
+<ul><li>pri kolísavom odbere – podľa potreby sa zapína ďalšie čerpadlo</li><li>ako záloha pri poruche a údržbe</li></ul>
+<p class="note">Pre porovnanie: pri <b>sériovej</b> prevádzke sa pri rovnakom prietoku sčítajú dopravné výšky.</p>
+<div class="mem"><strong>Zapamätaj si</strong>Paralelne = <b>Q + Q pri rovnakom H</b>, výsledok je menej ako 2·Q. Sériovo = H + H pri rovnakom Q.</div>
+</div></div></div></article>
+
+<article class="q" id="v5" data-t="ats automaticka tlakova stanica hydrofor tlakova nadrz presostat tlakovy spinac manometer poistny ventil kompresor rozvadzac">
+<div class="qh"><span class="qn">5</span><h3>Automatická tlaková stanica, čo je súčasťou ATS</h3><button type="button" class="kn" aria-pressed="false">Viem to</button></div>
+<button type="button" class="rv">Ukáž odpoveď</button>
+<div class="ans">
+<p class="sh">ATS tvoria <b>čerpadlá, tlaková (hydroforová) nádrž, tlakové spínače, armatúry a riadiaca automatika</b>. Čerpadlo dopravuje vodu do siete a do tlakovej nádrže, kde stlačený vzduch udržuje tlak.</p>
+<div class="cols">
+<figure><div class="fig" data-d="v5"></div><figcaption>Čísla na schéme zodpovedajú zoznamu. Hladina v nádrži kolíše podľa práce čerpadla.</figcaption></figure>
+<div class="tx">
+<ol>
+<li>sací kôš so spätnou klapkou a sacie potrubie</li>
+<li>čerpadlo s elektromotorom (pracovné + záložné)</li>
+<li>spätná klapka na výtlaku</li>
+<li>uzatváracie armatúry</li>
+<li>tlaková nádrž so vzduchovým vankúšom alebo s membránou</li>
+<li>tlakový spínač (presostat) – zapína a vypína čerpadlo</li>
+<li>manometer a vodoznak</li>
+<li>poistný ventil – chráni nádrž pred pretlakom</li>
+<li>dopĺňanie vzduchu (kompresor) pri nádržiach bez membrány</li>
+<li>rozvádzač s automatikou, prípadne frekvenčný menič a ochrana proti chodu nasucho</li>
+</ol>
+<div class="mem"><strong>Zapamätaj si</strong>ATS = <b>čerpadlo + tlaková nádrž + presostat</b>. Ostatné sú armatúry, meranie a ochrana.</div>
+</div></div></div></article>
+
+<article class="q" id="v6" data-t="ats tlakova nadrz funkcia praca cerpadiel cyklus zapnutie vypnutie vzduchovy vankus boyle mariotte">
+<div class="qh"><span class="qn">6</span><h3>Automatická tlaková stanica – funkcia tlakovej nádrže, práca čerpadiel</h3><button type="button" class="kn" aria-pressed="false">Viem to</button></div>
+<button type="button" class="rv">Ukáž odpoveď</button>
+<div class="ans">
+<p class="sh">Tlaková nádrž <b>akumuluje malý objem vody pod tlakom stlačeného vzduchu</b>. Vyrovnáva rozdiel medzi dodávkou čerpadla a odberom a obmedzuje počet zapnutí. Čerpadlo pracuje <b>prerušovane</b>: zapne sa pri zapínacom tlaku a vypne pri vypínacom.</p>
+<div class="cols">
+<figure><div class="fig" data-d="v6"></div><figcaption>Sleduj manometer a graf: čerpadlo beží, kým tlak nestúpne na pv. Potom vodu do siete vytláča vzduch, kým tlak neklesne na pz.</figcaption></figure>
+<div class="tx">
+<h4>Funkcia tlakovej nádrže</h4>
+<ul><li>vyrovnáva rozdiel medzi dodávkou čerpadla a odberom</li><li>obmedzuje počet zapnutí čerpadla za hodinu a šetrí motor</li><li>udržuje tlak v sieti a tlmí hydraulické rázy</li></ul>
+<h4>Cyklus čerpadla</h4>
+<ol><li>tlak klesne na <b>pz</b>, presostat zapne čerpadlo</li><li>čerpadlo zásobuje sieť a prebytok tlačí do nádrže, vzduch sa stláča a tlak rastie</li><li>tlak dosiahne <b>pv</b>, čerpadlo sa vypne</li><li>odber kryje voda vytláčaná vzduchom z nádrže, tlak klesá a cyklus sa opakuje</li></ol>
+<p>Pri viacerých čerpadlách sa striedajú a pri veľkom odbere sa pripína ďalšie (kaskáda). Objem nádrže vychádza z Boyleovho–Mariottovho zákona p·V = konšt. s absolútnymi tlakmi.</p>
+<div class="mem"><strong>Zapamätaj si</strong>Nádrž funguje ako <b>vzduchová pružina</b>. Čerpadlo nebeží stále, ale v cykloch medzi pz a pv.</div>
+</div></div></div></article>
+
+<article class="q" id="v7" data-t="zapinaci vypinaci tlak pz pv uzitocny objem presostat 0,25 0,6 mpa">
+<div class="qh"><span class="qn">7</span><h3>Vysvetli pojem zapínací a vypínací tlak – ATS</h3><button type="button" class="kn" aria-pressed="false">Viem to</button></div>
+<button type="button" class="rv">Ukáž odpoveď</button>
+<div class="ans">
+<p class="sh"><b>Zapínací tlak pz</b> je najnižší tlak, pri ktorom presostat zapne čerpadlo. Musí zabezpečiť min. pretlak <b>0,25 MPa</b> v najnepriaznivejšom mieste siete. <b>Vypínací tlak pv</b> je najvyšší tlak, pri ktorom sa čerpadlo vypne; v sieti nesmie prekročiť <b>0,6 MPa</b>. Rozdiel pv − pz určuje užitočný objem nádrže.</p>
+<div class="cols">
+<figure><div class="fig" data-d="v7"></div><figcaption>Nastav pz a pv: zmení sa užitočný objem vody v nádrži aj kolísanie tlaku u spotrebiteľa.</figcaption></figure>
+<div class="tx">
+<ul>
+<li>pz = výška najvyššieho odberného miesta + straty v sieti + požadovaný pretlak</li>
+<li>pv = pz + bežne 0,1 až 0,2 MPa</li>
+<li>užitočný objem pri nádrži naplnenej vzduchom pri pz: Vu = V · (1 − (pz + 0,1) / (pv + 0,1)), tlaky v MPa, 0,1 MPa je atmosférický tlak</li>
+</ul>
+<p>Väčší rozdiel = viac vody v nádrži a menej zopnutí čerpadla, ale väčšie kolísanie tlaku u spotrebiteľa.</p>
+<div class="mem"><strong>Zapamätaj si</strong>0,1 MPa ≈ 10 m vodného stĺpca. V sieti <b>min. 0,25 MPa</b> (v zložitom teréne 0,15 MPa) a <b>max. 0,6 MPa</b> (výnimočne 0,7 MPa).</div>
+</div></div></div></article>
+
+<article class="q" id="v8" data-t="vyhody nevyhody ats akumulacia vypadok elektriny poziarna zasoba vodojem">
+<div class="qh"><span class="qn">8</span><h3>Výhody a nevýhody ATS</h3><button type="button" class="kn" aria-pressed="false">Viem to</button></div>
+<button type="button" class="rv">Ukáž odpoveď</button>
+<div class="ans">
+<p class="sh">ATS je <b>lacná, rýchlo postavená a nepotrebuje vyvýšené miesto</b>, ale <b>nemá takmer žiadnu akumuláciu</b>: pri výpadku elektriny alebo poruche zostane sieť bez vody a chýba požiarna zásoba.</p>
+<div class="cols">
+<figure><div class="fig" data-d="v8"></div><figcaption>Stlač Výpadok elektriny: vodojem zásobuje ďalej samospádom, ATS sa zastaví.</figcaption></figure>
+<div class="tx">
+<div class="tw2"><table><thead><tr><th>Výhody</th><th>Nevýhody</th></tr></thead><tbody>
+<tr><td>netreba vyvýšený vodojem (rovina, malé obce, osady, budovy)</td><td>veľmi malá akumulácia, nevyrovná dennú nerovnomernosť</td></tr>
+<tr><td>nízke investičné náklady, rýchla montáž, malý priestor</td><td>žiadna požiarna ani havarijná zásoba</td></tr>
+<tr><td>uzavretý systém, voda bez kontaktu s okolím</td><td>závislosť od elektriny</td></tr>
+<tr><td>automatická prevádzka bez obsluhy</td><td>kolísanie tlaku medzi pz a pv</td></tr>
+<tr><td>dá sa použiť aj na zvýšenie tlaku v pásme</td><td>vyššie prevádzkové náklady a opotrebenie, zdroj musí pokryť max. hodinový odber</td></tr>
+</tbody></table></div>
+<div class="mem"><strong>Zapamätaj si</strong>ATS: <b>malé obce, rovina, zvyšovanie tlaku</b>. Vodojem: <b>zásoba a istota</b>.</div>
+</div></div></div></article>
+
+<article class="q" id="v9" data-t="procesy upravy vody cesle mikrositá aeracia preoxidacia koagulacia flokulacia sedimentacia flotacia filtracia adsorpcia gau dezinfekcia stabilizacia zmakcovanie">
+<div class="qh"><span class="qn">9</span><h3>Vymenujte min. 10 základných procesov, postupov v úprave vody</h3><button type="button" class="kn" aria-pressed="false">Viem to</button></div>
+<button type="button" class="rv">Ukáž odpoveď</button>
+<div class="ans">
+<p class="sh">Úprava ide od hrubých nečistôt k jemným a rozpusteným: <b>česlovanie, mikrocedenie, akumulácia, aerácia, preoxidácia, koagulácia, flokulácia, sedimentácia, flotácia, filtrácia, adsorpcia, odželezovanie a odmangánovanie, stabilizácia, membránové procesy a dezinfekcia</b>.</p>
+<div class="cols">
+<figure><div class="fig" data-d="v9"></div><figcaption>Kvapka surovej vody prechádza úpravňou a nečistoty postupne miznú. Klikni na stupeň s odkazom a otvorí sa jeho otázka.</figcaption></figure>
+<div class="tx">
+<h4>Podľa toho, čo odstraňujú</h4>
+<ol>
+<li><b>Hrubé a plávajúce látky:</b> česlovanie, cedenie na sitách, mikrocedenie.</li>
+<li><b>Príprava vody:</b> akumulácia a predsedimentácia, aerácia, preoxidácia.</li>
+<li><b>Zákal a koloidy:</b> koagulácia, flokulácia, sedimentácia, flotácia, filtrácia.</li>
+<li><b>Rozpustené látky:</b> adsorpcia na aktívnom uhlí, odželezovanie a odmangánovanie, zmäkčovanie, ionová výmena, membránové procesy.</li>
+<li><b>Úprava a zabezpečenie:</b> stabilizácia (úprava pH, odstránenie agresívneho CO₂), dezinfekcia.</li>
+</ol>
+<p class="note">Patrí sem aj spracovanie kalov a pracích vôd z úpravne.</p>
+<div class="mem"><strong>Zapamätaj si</strong>Poradie: <b>veľké → koloidy → rozpustené → mikróby</b>. Dezinfekcia je vždy na konci.</div>
+</div></div></div></article>
+
+<article class="q" id="v10" data-t="zelezo mangan odzelezovanie odmanganovanie oxidacia aeracia kmno4 katalyticka filtracia mno2 greensand vyredox biologicke">
+<div class="qh"><span class="qn">10</span><h3>Spôsoby odstraňovania železa a mangánu z vody</h3><button type="button" class="kn" aria-pressed="false">Viem to</button></div>
+<button type="button" class="rv">Ukáž odpoveď</button>
+<div class="ans">
+<p class="sh">Rozpustené <b>Fe²⁺ a Mn²⁺ sa oxidujú</b> na nerozpustné zlúčeniny (Fe(OH)₃, MnO₂), ktoré sa potom <b>oddelia filtráciou</b>, prípadne sedimentáciou. Železu stačí vzduch, mangán potrebuje silnejšie oxidovadlo, vyššie pH alebo katalytický filter.</p>
+<div class="cols">
+<figure><div class="fig" data-d="v10"></div><figcaption>Po prevzdušnení vytvorí železo hrdzavé vločky. Mangán vzduch pri bežnom pH nezoxiduje, zachytí ho až filter s povlakom MnO₂.</figcaption></figure>
+<div class="tx">
+<div class="tw2"><table class="stack"><thead><tr><th>Spôsob</th><th>Princíp</th></tr></thead><tbody>
+<tr><td data-l="Spôsob">Provzdušňovanie + filtrácia</td><td data-l="Princíp">kyslík oxiduje Fe²⁺ (sprchy, kaskády, injektáž vzduchu, vzdušníky)</td></tr>
+<tr><td data-l="Spôsob">Chemická oxidácia</td><td data-l="Princíp">KMnO₄, ClO₂, ozón, chlór, najmä pre mangán</td></tr>
+<tr><td data-l="Spôsob">Katalytická filtrácia</td><td data-l="Princíp">piesok pokrytý MnO₂ (mangánový piesok, Greensand, Birm)</td></tr>
+<tr><td data-l="Spôsob">Alkalizácia</td><td data-l="Princíp">vápno alebo NaOH zvýši pH a urýchli oxidáciu</td></tr>
+<tr><td data-l="Spôsob">Biologické odstraňovanie</td><td data-l="Princíp">železité a mangánové baktérie na filtri</td></tr>
+<tr><td data-l="Spôsob">Podzemné odželezovanie</td><td data-l="Princíp">in situ (Vyredox): do zvodne sa infiltruje okysličená voda</td></tr>
+<tr><td data-l="Spôsob">Koagulácia, ionová výmena</td><td data-l="Princíp">železo viazané na humáty, malé koncentrácie</td></tr>
+</tbody></table></div>
+<p class="note">Prečo je voda z vrtu po čase hrdzavá: v podzemí nie je kyslík, železo je rozpustené a voda je číra. Na vzduchu sa zoxiduje a vyzráža.</p>
+<div class="mem"><strong>Zapamätaj si</strong>Fe = <b>vzduch + filter</b>. Mn = <b>silné oxidovadlo alebo MnO₂ filter</b>. Limity: Fe 0,2 mg/l, Mn 0,05 mg/l.</div>
+</div></div></div></article>
+
+<article class="q" id="v11" data-t="preduprava cesle sita mikrosita lapac piesku akumulacna predsedimentacna nadrz preoxidacia aeracia riasy">
+<div class="qh"><span class="qn">11</span><h3>Procesy a zariadenia využívané v predúprave vôd – vymenovať</h3><button type="button" class="kn" aria-pressed="false">Viem to</button></div>
+<button type="button" class="rv">Ukáž odpoveď</button>
+<div class="ans">
+<p class="sh">Predúprava odstráni z vody (najmä povrchovej) <b>hrubé a plávajúce nečistoty, piesok a riasy</b> a pripraví ju na hlavnú úpravu. Patria sem <b>česle, sitá, mikrositá, lapače piesku, akumulačné a predsedimentačné nádrže, aerácia a preoxidácia</b>.</p>
+<div class="cols">
+<figure><div class="fig" data-d="v11"></div><figcaption>Pri odbere z rieky česle zachytia konáre a lístie, sito jemnejšie nečistoty a v lapači piesku sa usadí piesok.</figcaption></figure>
+<div class="tx">
+<h4>Procesy</h4>
+<ul class="chips"><li>odstránenie hrubých nečistôt</li><li>akumulácia a vyrovnanie kvality</li><li>predsedimentácia</li><li>mikrocedenie (riasy, planktón)</li><li>provzdušňovanie</li><li>preoxidácia, predchlórovanie</li><li>predozonizácia</li><li>úprava pH</li><li>dávkovanie práškového aktívneho uhlia</li></ul>
+<h4>Zariadenia</h4>
+<ul class="chips"><li>hrubé a jemné česle</li><li>pásové a bubnové sitá</li><li>mikrositá</li><li>lapače piesku</li><li>akumulačné a predsedimentačné nádrže</li><li>aeračné zariadenia (kaskády, sprchy, dúchadlá)</li><li>dávkovacie zariadenia</li></ul>
+<div class="mem"><strong>Zapamätaj si</strong>Predúprava <b>chráni ďalšie stupne</b> pred hrubými nečistotami, pieskom a riasami.</div>
+</div></div></div></article>
+
+<article class="q" id="v12" data-t="koagulacia flokulacia koagulanty sirán hlinity chlorid zelezity pax pac sirán zelezity zelezaty zelena skalica polyelektrolyt koloidy naboj zeta">
+<div class="qh"><span class="qn">12</span><h3>Čo znamená koagulácia a flokulácia a vymenuj min. dva koagulanty</h3><button type="button" class="kn" aria-pressed="false">Viem to</button></div>
+<button type="button" class="rv">Ukáž odpoveď</button>
+<div class="ans">
+<p class="sh"><b>Koagulácia</b> je destabilizácia koloidných častíc koagulantom, ktorý neutralizuje ich záporný náboj (rýchle miešanie, sekundy až 1–2 min). <b>Flokulácia</b> je zhlukovanie destabilizovaných častíc do veľkých vločiek (pomalé miešanie, 10–30 min). Koagulanty: <b>síran hlinitý, chlorid železitý, PAX, síran železitý</b>.</p>
+<div class="cols">
+<figure><div class="fig" data-d="v12"></div><figcaption>1: koloidy s rovnakým nábojom sa odpudzujú. 2: koagulant zruší náboj. 3: pri pomalom miešaní rastú vločky.</figcaption></figure>
+<div class="tx">
+<p>Koloidy (asi 1 nm až 1 µm) sa samy neusadia: sú príliš malé a majú rovnaký záporný náboj, takže sa navzájom odpudzujú. Koagulant ich náboj zruší (zníži ζ-potenciál) a hydrolýzou vytvorí hydroxidy, na ktoré sa častice zachytávajú.</p>
+<h4>Koagulanty</h4>
+<ul class="chips"><li>síran hlinitý Al₂(SO₄)₃·18H₂O</li><li>polyaluminiumchlorid (PAX, PAC)</li><li>chlorid železitý FeCl₃</li><li>síran železitý Fe₂(SO₄)₃</li><li>síran železnatý FeSO₄ (zelená skalica)</li></ul>
+<h4>Pomocné látky</h4>
+<p>vápno (úprava alkality), polyakrylamid a iné polyelektrolyty (flokulanty), aktivovaný kremík</p>
+<div class="mem"><strong>Zapamätaj si</strong><b>Koagulácia = rýchlo, náboj preč. Flokulácia = pomaly, vločky rastú.</b></div>
+</div></div><div class="fot"><p class="foh">Ako to vyzerá v skutočnosti</p><div class="fos"><figure class="fo" style="--r:0.732"><a class="fo-i" href="https://commons.wikimedia.org/wiki/File:Jar_Test_for_Coagulation.jpg" target="_blank" rel="noopener"><img src="https://upload.wikimedia.org/wikipedia/commons/0/02/Jar_Test_for_Coagulation.jpg" data-alt="https://commons.wikimedia.org/wiki/Special:FilePath/Jar_Test_for_Coagulation.jpg?width=960" alt="Laboratórne miešadlo s kadičkami vody pri sklenicovej skúške" loading="lazy" decoding="async"></a><a class="fo-fb" href="https://commons.wikimedia.org/wiki/File:Jar_Test_for_Coagulation.jpg" target="_blank" rel="noopener">Fotka sa tu nenačítala, otvoriť ju na Wikimedia Commons ↗</a><figcaption>Sklenicová skúška (jar test): do vzoriek surovej vody sa pridajú rôzne dávky koagulantu a vyberie sa dávka, pri ktorej vznikajú najlepšie vločky. <span class="fcr">Foto: Jigchen L. Norbu · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener license">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Jar_Test_for_Coagulation.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></span></figcaption></figure></div></div></div></article>
+
+<article class="q" id="v13" data-t="zariadenia koagulacia flokulacia davkovanie rychly miesac flokulacna nadrz lopatkove miesadla meandrovy prepazkovy cirič vlockovy mrak kontaktna filtracia">
+<div class="qh"><span class="qn">13</span><h3>Aké zariadenia sú využívané v procesoch koagulácie, flokulácie?</h3><button type="button" class="kn" aria-pressed="false">Viem to</button></div>
+<button type="button" class="rv">Ukáž odpoveď</button>
+<div class="ans">
+<p class="sh"><b>Dávkovacie zariadenia</b> koagulantu, <b>rýchle miešače</b> (mechanické alebo hydraulické), <b>flokulačné nádrže</b> s pomalými lopatkovými miešadlami alebo prepážkové (meandrové) a <b>čiriče s vločkovým mrakom</b>, kde flokulácia aj separácia prebieha v jednom objekte.</p>
+<div class="cols">
+<figure><div class="fig" data-d="v13"></div><figcaption>Hore poradie dávkovanie, rýchly miešač, flokulačná nádrž. Dole hydraulický meandrový flokulátor v pôdoryse a čírič s vločkovým mrakom v reze.</figcaption></figure>
+<div class="tx">
+<ul>
+<li><b>Dávkovanie:</b> zásobníky, rozpúšťacie a dávkovacie nádrže, dávkovacie čerpadlá.</li>
+<li><b>Rýchle miešanie:</b> mechanické miešadlá (turbínové, vrtuľové) alebo hydraulické zmiešavače (prepad, hydraulický skok, Venturi, statický miešač).</li>
+<li><b>Flokulácia:</b> mechanické nádrže s pomalobežnými lopatkovými miešadlami (vodorovná alebo zvislá os), hydraulické prepážkové (meandrové) a vírivé flokulátory.</li>
+<li><b>Čiriče s vločkovým mrakom:</b> voda prúdi zdola nahor cez vrstvu vločiek, ktorá zachytáva ďalšie častice.</li>
+<li><b>Kontaktná filtrácia:</b> koagulácia prebieha priamo na filtri.</li>
+</ul>
+<div class="mem"><strong>Zapamätaj si</strong><b>Rýchly miešač → pomalý flokulátor → separácia.</b> Čírič s vločkovým mrakom robí flokuláciu aj separáciu naraz.</div>
+</div></div><div class="fot"><p class="foh">Ako to vyzerá v skutočnosti</p><div class="fos"><figure class="fo" style="--r:1.778"><a class="fo-i" href="https://commons.wikimedia.org/wiki/File:Flocculator_tank.jpg" target="_blank" rel="noopener"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Flocculator_tank.jpg/960px-Flocculator_tank.jpg" data-alt="https://commons.wikimedia.org/wiki/Special:FilePath/Flocculator_tank.jpg?width=960" alt="Flokulačná nádrž na úpravni vody" loading="lazy" decoding="async"></a><a class="fo-fb" href="https://commons.wikimedia.org/wiki/File:Flocculator_tank.jpg" target="_blank" rel="noopener">Fotka sa tu nenačítala, otvoriť ju na Wikimedia Commons ↗</a><figcaption>Flokulačná nádrž: pomalým miešaním drobné mikrovločky narastajú na veľké vločky. <span class="fcr">Foto: Shivashishpandey35 · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener license">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Flocculator_tank.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></span></figcaption></figure></div></div></div></article>
+
+<article class="q" id="v14" data-t="funkcie vodojemu vyrovnavacia akumulacna tlakova zasobna poziarna havarijna prevadzkova v24 tlakove pasmo">
+<div class="qh"><span class="qn">14</span><h3>Aké sú funkcie vodojemu?</h3><button type="button" class="kn" aria-pressed="false">Viem to</button></div>
+<button type="button" class="rv">Ukáž odpoveď</button>
+<div class="ans">
+<p class="sh">Vodojem <b>vyrovnáva</b> rozdiel medzi rovnomerným prítokom a kolísavým odberom, svojou výškou <b>vytvára tlak</b> v sieti, drží <b>požiarnu a havarijnú zásobu</b> a umožňuje <b>rovnomernú prevádzku</b> zdroja a čerpadiel.</p>
+<div class="cols">
+<figure><div class="fig" data-d="v14"></div><figcaption>Ilustračný deň: v noci prítok prevyšuje odber a vodojem sa plní, ráno a večer sa vyprázdňuje. Spodná šrafovaná časť je zásoba, ktorá sa bežne nemíňa.</figcaption></figure>
+<div class="tx">
+<ol>
+<li><b>Vyrovnávacia (akumulačná):</b> vyrovná rovnomerný prítok (Qm) a nerovnomerný odber (Qh), objem V24.</li>
+<li><b>Tlaková:</b> výška hladiny nad spotrebiskom zabezpečí tlak v sieti 0,25–0,6 MPa.</li>
+<li><b>Zásobná (rezervná):</b> požiarna zásoba Vpož a havarijná zásoba Vpor pri poruche zdroja alebo prívodu.</li>
+<li><b>Prevádzková:</b> zdroj, čerpacia stanica a úpravňa môžu pracovať rovnomerne, čerpať sa môže v lacnejšej tarife.</li>
+<li><b>Ďalšie:</b> oddelenie tlakových pásiem (prerušovací vodojem), zmiešanie vôd z viacerých zdrojov, zdržanie potrebné na dezinfekciu.</li>
+</ol>
+<p class="note">Na cvičeniach sa V24 počíta z rozdielu prítoku a odberu počas 24 h; čerpanie stojí od 8 do 10 h, prítok je Qd / 22 h.</p>
+<div class="mem"><strong>Zapamätaj si</strong>Štyri slová: <b>vyrovnávacia, tlaková, zásobná, prevádzková</b>.</div>
+</div></div></div></article>
+
+<article class="q" id="v15" data-t="rozdelenie vodojemov zemny podzemny zapusteny polozapusteny nadzemny vezovy vodarenska veza obdlznikovy kruhovy komory minimalny objem 60 % qm">
+<div class="qh"><span class="qn">15</span><h3>Rozdelenie vodojemov podľa konštrukcie a aký je minimálny objem vodojemu?</h3><button type="button" class="kn" aria-pressed="false">Viem to</button></div>
+<button type="button" class="rv">Ukáž odpoveď</button>
+<div class="ans">
+<p class="sh">Podľa umiestnenia sú vodojemy <b>zemné</b> (podzemné, zapustené, polozapustené, nadzemné) a <b>vežové</b>. Ďalej sa delia podľa tvaru (obdĺžnikové, kruhové), počtu komôr a materiálu. <b>Minimálny objem akumulácie je 60 % maximálnej dennej potreby Qm</b>; V = V24 + Vpož + Vpor.</p>
+<div class="cols">
+<figure><div class="fig" data-d="v15"></div><figcaption>Rezy tromi typmi vodojemov, pôdorysy dvojkomorových vodojemov a skladba celkového objemu.</figcaption></figure>
+<div class="tx">
+<ul>
+<li><b>Podľa umiestnenia:</b> zemné (podzemné, zapustené, polozapustené, nadzemné na teréne) a vežové (vodárenské veže).</li>
+<li><b>Podľa pôdorysu:</b> obdĺžnikové (pravouhlé) a kruhové.</li>
+<li><b>Podľa počtu komôr:</b> jednokomorové, dvojkomorové a viackomorové; aspoň 2 komory kvôli čisteniu a údržbe.</li>
+<li><b>Podľa materiálu:</b> monolitický alebo prefabrikovaný železobetón, predpätý betón, oceľ, nerez, plasty, sklolaminát.</li>
+</ul>
+<p><b>V = V24 + Vpož + Vpor</b>: prevádzkový objem + požiarna zásoba + zásoba na poruchu.</p>
+<div class="mem"><strong>Zapamätaj si</strong><b>Zemný alebo vežový.</b> Akumulácia <b>min. 60 % Qm</b> (podľa podkladov z cvičení), aspoň 2 komory.</div>
+</div></div><div class="fot"><p class="foh">Ako to vyzerá v skutočnosti</p><div class="fos"><figure class="fo" style="--r:1.5"><a class="fo-i" href="https://commons.wikimedia.org/wiki/File:Belu%C5%A1ov_vodojem.JPG" target="_blank" rel="noopener"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Belu%C5%A1ov_vodojem.JPG/960px-Belu%C5%A1ov_vodojem.JPG" data-alt="https://commons.wikimedia.org/wiki/Special:FilePath/Belu%C5%A1ov_vodojem.JPG?width=960" alt="Belušov vodojem v Trnave pri východe slnka" loading="lazy" decoding="async"></a><a class="fo-fb" href="https://commons.wikimedia.org/wiki/File:Belu%C5%A1ov_vodojem.JPG" target="_blank" rel="noopener">Fotka sa tu nenačítala, otvoriť ju na Wikimedia Commons ↗</a><figcaption>Vežový vodojem (vodárenská veža): Belušov vodojem v Trnave. Výška veže dáva tlak v sieti aj v rovinatom teréne. <span class="fcr">Foto: Marek Bohacek – bohacek.sk · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener license">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Belu%C5%A1ov_vodojem.JPG" target="_blank" rel="noopener">Wikimedia Commons</a></span></figcaption></figure></div></div></div></article>
+
+<article class="q" id="v16" data-t="vertikalne objekty studne sachtova kopana vrtana vrt radialna zarazana depresny kuzel uplna neuplna volna napata hladina">
+<div class="qh"><span class="qn">16</span><h3>Aké sú vertikálne objekty pre zachytávanie podzemných vôd podľa spôsobu ich budovania / konštrukčného usporiadania?</h3><button type="button" class="kn" aria-pressed="false">Viem to</button></div>
+<button type="button" class="rv">Ukáž odpoveď</button>
+<div class="ans">
+<p class="sh">Vertikálne záchytné objekty sú <b>studne: šachtové (kopané), vŕtané (vrty) a radiálne</b>, pre malé odbery aj zarážané. Pri čerpaní sa okolo studne vytvorí depresný kužeľ.</p>
+<div class="cols">
+<figure><div class="fig" data-d="v16"></div><figcaption>Prepni na Čerpanie: hladina podzemnej vody okolo studní poklesne a vzniknú depresné kužele. Radiálna studňa pri rieke berie aj brehovú infiltráciu.</figcaption></figure>
+<div class="tx">
+<div class="tw2"><table class="stack"><thead><tr><th>Typ</th><th>Konštrukcia</th><th>Použitie</th></tr></thead><tbody>
+<tr><td data-l="Typ"><b>Šachtová (kopaná)</b></td><td data-l="Konštrukcia">priemer asi 1–3 m, betónové skruže, voda vteká dnom a otvormi</td><td data-l="Použitie">plytká zvodeň, zvyčajne do 10–15 m</td></tr>
+<tr><td data-l="Typ"><b>Vŕtaná (vrt)</b></td><td data-l="Konštrukcia">priemer asi 100–1000 mm, zárubnica, perforovaná filtračná časť, štrkový obsyp, ponorné čerpadlo</td><td data-l="Použitie">hlboké zvodne, desiatky až stovky m</td></tr>
+<tr><td data-l="Typ"><b>Radiálna</b></td><td data-l="Konštrukcia">centrálna šachta + vodorovné radiálne zberače do zvodne</td><td data-l="Použitie">veľká výdatnosť z plytkej zvodne, často pri riekach</td></tr>
+<tr><td data-l="Typ">Zarážaná</td><td data-l="Konštrukcia">malý priemer, zarazená rúra</td><td data-l="Použitie">individuálne zásobovanie</td></tr>
+</tbody></table></div>
+<p>Podľa hladiny sú studne <b>s voľnou alebo napätou hladinou</b>, podľa zasahovania do zvodnenej vrstvy <b>úplné alebo neúplné</b>. Pri návrhu: H – výška nezníženej hladiny, h – znížená hladina, z – zníženie, R – dosah depresie, r – polomer studne.</p>
+<div class="mem"><strong>Zapamätaj si</strong><b>Šachtová – vŕtaná – radiálna.</b> Horizontálne objekty sú zárezy a štôlne, nezamieňaj ich.</div>
+</div></div><div class="fot"><p class="foh">Ako to vyzerá v skutočnosti</p><div class="fos"><figure class="fo" style="--r:1.333"><a class="fo-i" href="https://commons.wikimedia.org/wiki/File:MadRiverRanneyCollector.JPG" target="_blank" rel="noopener"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/MadRiverRanneyCollector.JPG/960px-MadRiverRanneyCollector.JPG" data-alt="https://commons.wikimedia.org/wiki/Special:FilePath/MadRiverRanneyCollector.JPG?width=960" alt="Šachta horizontálnej studne pri rieke" loading="lazy" decoding="async"></a><a class="fo-fb" href="https://commons.wikimedia.org/wiki/File:MadRiverRanneyCollector.JPG" target="_blank" rel="noopener">Fotka sa tu nenačítala, otvoriť ju na Wikimedia Commons ↗</a><figcaption>Horizontálna (radiálna) studňa Ranneyho typu pri rieke Mad River v Kalifornii. Nad zemou je len šachta, zberné rúry vedú vodorovne do štrkov. <span class="fcr">Foto: Thewellman · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener license">CC0</a> · <a href="https://commons.wikimedia.org/wiki/File:MadRiverRanneyCollector.JPG" target="_blank" rel="noopener">Wikimedia Commons</a></span></figcaption></figure></div></div></div></article>
+
+<article class="q" id="v17" data-t="sedimentacia usadzovanie usadzovacia nadrz un hazen povrchove zatazenie stokes pozdlzna radialna vertikalna lamelova cirič zrnita vlockovita zonova kompresia">
+<div class="qh"><span class="qn">17</span><h3>Sedimentácia – popis procesu a vymenujte jednotlivé druhy UN</h3><button type="button" class="kn" aria-pressed="false">Viem to</button></div>
+<button type="button" class="rv">Ukáž odpoveď</button>
+<div class="ans">
+<p class="sh">Sedimentácia je <b>gravitačné usadzovanie</b> suspendovaných častíc ťažších ako voda. Častica sa zachytí, ak je jej usadzovacia rýchlosť <b>aspoň taká ako povrchové zaťaženie v₀ = Q/A</b>; účinnosť teda závisí od plochy nádrže, nie od hĺbky. Druhy UN: <b>horizontálne (pozdĺžne, radiálne), vertikálne, lamelové a čiriče s vločkovým mrakom</b>.</p>
+<div class="cols">
+<figure><div class="fig" data-d="v17"></div><figcaption>Zvyšuj prietok: rastie v₀ = Q/A a jemnejšie častice opustia nádrž skôr, ako dopadnú na dno. Pod tým sú druhy usadzovacích nádrží.</figcaption></figure>
+<div class="tx">
+<h4>Ako sa častice usadzujú</h4>
+<ul>
+<li><b>zrnité (diskrétne)</b> – padajú stálou rýchlosťou podľa Stokesovho zákona</li>
+<li><b>vločkovité</b> – počas usadzovania sa spájajú, rastú a zrýchľujú</li>
+<li><b>zónové (rušené)</b> – pri vysokej koncentrácii klesá celá vrstva naraz</li>
+<li><b>kompresia</b> – zhutňovanie kalu na dne</li>
+</ul>
+<h4>Druhy usadzovacích nádrží</h4>
+<ul><li>horizontálne: pozdĺžne obdĺžnikové a radiálne kruhové</li><li>vertikálne (zvislé, lievikové)</li><li>lamelové a trubkové: šikmé lamely zväčšujú účinnú plochu</li><li>čiriče s vločkovým mrakom</li><li>predsedimentačné nádrže</li></ul>
+<div class="mem"><strong>Zapamätaj si</strong><b>uₛ ≥ v₀ = Q/A</b> → častica sa zachytí. Rozhoduje plocha, nie hĺbka (Hazen).</div>
+</div></div><div class="fot"><p class="foh">Ako to vyzerá v skutočnosti</p><div class="fos"><figure class="fo" style="--r:1.778"><a class="fo-i" href="https://commons.wikimedia.org/wiki/File:Wastewater_Clarifiers.jpg" target="_blank" rel="noopener"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Wastewater_Clarifiers.jpg/960px-Wastewater_Clarifiers.jpg" data-alt="https://commons.wikimedia.org/wiki/Special:FilePath/Wastewater_Clarifiers.jpg?width=960" alt="Tri kruhové usadzovacie nádrže zhora" loading="lazy" decoding="async"></a><a class="fo-fb" href="https://commons.wikimedia.org/wiki/File:Wastewater_Clarifiers.jpg" target="_blank" rel="noopener">Fotka sa tu nenačítala, otvoriť ju na Wikimedia Commons ↗</a><figcaption>Kruhové (radiálne) usadzovacie nádrže: voda prúdi od stredu k prepadu po obvode, kal zhŕňa pomaly sa otáčajúci most (ČOV Kailua, Havaj). <span class="fcr">Foto: Roen Wainscoat · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener license">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Wastewater_Clarifiers.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></span></figcaption></figure></div></div></div></article>
+
+<article class="q" id="v18" data-t="flotacia tlakova daf mikrobubliny saturator recirkulacia flotacny kal stierac riasy">
+<div class="qh"><span class="qn">18</span><h3>Flotácia – popis procesu</h3><button type="button" class="kn" aria-pressed="false">Viem to</button></div>
+<button type="button" class="rv">Ukáž odpoveď</button>
+<div class="ans">
+<p class="sh">Flotácia oddeľuje <b>ľahké vločky, riasy a tuky</b> tak, že sa na ne naviažu <b>mikrobubliny vzduchu</b> a vynesú ich na hladinu. Vzniknutý flotačný kal (pena) sa stiera do žľabu. Najčastejšia je <b>tlaková flotácia (DAF)</b>.</p>
+<div class="cols">
+<figure><div class="fig" data-d="v18"></div><figcaption>Časť vyčistenej vody sa v saturátore nasýti vzduchom. Pri uvoľnení tlaku vzniknú mikrobubliny, tie zdvihnú vločky na hladinu a stierač ich odvedie do žľabu.</figcaption></figure>
+<div class="tx">
+<h4>Tlaková flotácia krok za krokom</h4>
+<ol><li>voda prejde koaguláciou a flokuláciou</li><li>časť vyčistenej vody sa v saturátore nasýti vzduchom pri asi 0,4–0,6 MPa</li><li>za redukčným ventilom vzniknú mikrobubliny asi 20–100 µm</li><li>bubliny sa naviažu na vločky a znížia ich zdanlivú hustotu</li><li>vločky vystúpia na hladinu, stierač zhrnie flotačný kal do žľabu</li><li>vyčistená voda odteká spod deliacej steny</li></ol>
+<p>Ďalšie druhy: vákuová, disperzná (mechanická alebo pneumatická) a elektroflotácia.</p>
+<p><b>Výhody:</b> krátke zdržanie (asi 10–20 min), malý pôdorys, hustejší kal, vhodná na vody s riasami a na mäkké, farebné vody.</p>
+<div class="mem"><strong>Zapamätaj si</strong>Flotácia je <b>sedimentácia naopak</b>: vločky idú hore, nie dole.</div>
+</div></div><div class="fot"><p class="foh">Ako to vyzerá v skutočnosti</p><div class="fos"><figure class="fo" style="--r:1.325"><a class="fo-i" href="https://commons.wikimedia.org/wiki/File:DAF_unit_%28flotator_ci%C5%9Bnieniowy%29_model_Biosow-FB2.jpg" target="_blank" rel="noopener"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/DAF_unit_%28flotator_ci%C5%9Bnieniowy%29_model_Biosow-FB2.jpg/960px-DAF_unit_%28flotator_ci%C5%9Bnieniowy%29_model_Biosow-FB2.jpg" data-alt="https://commons.wikimedia.org/wiki/Special:FilePath/DAF_unit_%28flotator_ci%C5%9Bnieniowy%29_model_Biosow-FB2.jpg?width=960" alt="Tlaková flotačná jednotka" loading="lazy" decoding="async"></a><a class="fo-fb" href="https://commons.wikimedia.org/wiki/File:DAF_unit_%28flotator_ci%C5%9Bnieniowy%29_model_Biosow-FB2.jpg" target="_blank" rel="noopener">Fotka sa tu nenačítala, otvoriť ju na Wikimedia Commons ↗</a><figcaption>Tlaková flotačná jednotka (DAF) s výkonom 20 m³/h v prevádzke na ČOV bitúnku. <span class="fcr">Foto: Stefan.p21 (Maciej Preś) · <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener license">CC BY-SA 3.0</a> · <a href="https://commons.wikimedia.org/wiki/File:DAF_unit_%28flotator_ci%C5%9Bnieniowy%29_model_Biosow-FB2.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></span></figcaption></figure></div></div></div></article>
+
+<article class="q" id="v19" data-t="zdrzanie cas klasicka usadzovacia nadrz lamelova 2 4 hodiny 15 30 minut">
+<div class="qh"><span class="qn">19</span><h3>Na aké zdržanie (čas) vody je dimenzovaná klasická usadzovacia nádrž a lamelová usadzovacia nádrž?</h3><button type="button" class="kn" aria-pressed="false">Viem to</button></div>
+<button type="button" class="rv">Ukáž odpoveď</button>
+<div class="ans">
+<p class="sh"><b>Klasická (horizontálna) UN: približne 2–4 h.</b> <b>Lamelová UN: približne 15–30 min.</b> Lamely skracujú dráhu usadzovania na pár centimetrov a mnohonásobne zväčšujú účinnú plochu.</p>
+<div class="cols">
+<figure><div class="fig" data-d="v19"></div><figcaption>Hore zdržanie v skutočnej časovej mierke, dole lamelová nádrž: častica klesne len na najbližšiu lamelu a skĺzne do kalového priestoru.</figcaption></figure>
+<div class="tx">
+<p>V klasickej nádrži musí častica klesnúť cez celú hĺbku (meter a viac). V lamelovej nádrži padá len na najbližšiu lamelu, ktorá je vzdialená niekoľko centimetrov. Každá medzera medzi lamelami funguje ako malá plytká usadzovacia nádrž, ich plochy sa sčítajú.</p>
+<ul><li>rovnaký výkon pri oveľa menšom pôdoryse</li><li>sklon lamiel asi 55–60°, aby sa kal sám zošmykol</li><li>pred lamelami je potrebná dobrá koagulácia a flokulácia</li></ul>
+<p class="note">Hodnoty zdržania sa v literatúre mierne líšia. Pred skúškou ich over v prednáške.</p>
+<div class="mem"><strong>Zapamätaj si</strong>Klasická = <b>hodiny (2–4 h)</b>, lamelová = <b>desiatky minút (15–30 min)</b>.</div>
+</div></div><div class="fot"><p class="foh">Ako to vyzerá v skutočnosti</p><div class="fos"><figure class="fo" style="--r:1.333"><a class="fo-i" href="https://commons.wikimedia.org/wiki/File:Lamella_clarifier_installation_I_AET_LLC.jpg" target="_blank" rel="noopener"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Lamella_clarifier_installation_I_AET_LLC.jpg/960px-Lamella_clarifier_installation_I_AET_LLC.jpg" data-alt="https://commons.wikimedia.org/wiki/Special:FilePath/Lamella_clarifier_installation_I_AET_LLC.jpg?width=960" alt="Rad šikmých lamiel v usadzovacej nádrži" loading="lazy" decoding="async"></a><a class="fo-fb" href="https://commons.wikimedia.org/wiki/File:Lamella_clarifier_installation_I_AET_LLC.jpg" target="_blank" rel="noopener">Fotka sa tu nenačítala, otvoriť ju na Wikimedia Commons ↗</a><figcaption>Lamelová usadzovacia nádrž: šikmé lamely mnohonásobne zväčšia plochu na usadzovanie, preto stačí kratšie zdržanie. <span class="fcr">Foto: Tube-settler · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener license">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Lamella_clarifier_installation_I_AET_LLC.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></span></figcaption></figure></div></div></div></article>
+
+<article class="q" id="v20" data-t="filtracia typy pomala rychla povrchova objemova otvorena tlakova filtracny cyklus zapracovanie pranie tlakova strata prienik">
+<div class="qh"><span class="qn">20</span><h3>Filtrácia – typy filtrácií, filtračný cyklus</h3><button type="button" class="kn" aria-pressed="false">Viem to</button></div>
+<button type="button" class="rv">Ukáž odpoveď</button>
+<div class="ans">
+<p class="sh">Filtrácia môže byť <b>pomalá (biologická)</b> alebo <b>rýchla</b>, <b>povrchová</b> alebo <b>objemová</b>, <b>otvorená (gravitačná)</b> alebo <b>tlaková</b>. Filtračný cyklus: <b>zapracovanie → filtrácia → koniec cyklu → pranie → odpustenie prvého filtrátu</b>.</p>
+<div class="cols">
+<figure><div class="fig" data-d="v20"></div><figcaption>Počas filtrácie pribúdajú nečistoty v náplni, rastie tlaková strata a klesá hladina v piezometri. Potom príde pranie protiprúdom a cyklus začne znova.</figcaption></figure>
+<div class="tx">
+<div class="tw2"><table class="stack"><thead><tr><th>Delenie</th><th>Typy</th></tr></thead><tbody>
+<tr><td data-l="Delenie">podľa rýchlosti</td><td data-l="Typy">pomalá (biologická, 0,1–0,3 m/h) a rýchla (asi 5–15 m/h)</td></tr>
+<tr><td data-l="Delenie">podľa mechanizmu</td><td data-l="Typy">povrchová (sitová, koláčová) a objemová (hĺbková)</td></tr>
+<tr><td data-l="Delenie">podľa tlaku</td><td data-l="Typy">otvorená (gravitačná) a tlaková (uzavretá)</td></tr>
+<tr><td data-l="Delenie">ďalšie</td><td data-l="Typy">zostupná a vzostupná, jednovrstvová a viacvrstvová, kontaktná, s naplavovanou vrstvou, membránová</td></tr>
+</tbody></table></div>
+<h4>Filtračný cyklus</h4>
+<ol><li><b>zapracovanie:</b> na začiatku je filtrát horší, prvý filtrát sa odpúšťa</li><li><b>filtrácia:</b> kvalita vyhovuje, tlaková strata rastie</li><li><b>koniec cyklu:</b> max. tlaková strata, prienik nečistôt alebo stanovený čas</li><li><b>pranie:</b> vzduch, vzduch s vodou a voda proti smeru filtrácie, náplň sa rozvoľní</li><li><b>odpustenie prvého filtrátu</b> a nový cyklus</li></ol>
+<p>Rýchle filtre majú cyklus rádovo 24–72 h. Pomalé filtre bežia týždne až mesiace a regenerujú sa zoškrabaním vrchných 2–3 cm piesku.</p>
+<div class="mem"><strong>Zapamätaj si</strong>Cyklus končí pri <b>max. tlakovej strate</b> alebo <b>zhoršení filtrátu</b>. Perie sa <b>proti smeru</b> filtrácie.</div>
+</div></div><div class="fot"><p class="foh">Ako to vyzerá v skutočnosti</p><div class="fos"><figure class="fo" style="--r:0.743"><a class="fo-i" href="https://commons.wikimedia.org/wiki/File:Backwashing_in_a_water_filtration_plant.JPG" target="_blank" rel="noopener"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Backwashing_in_a_water_filtration_plant.JPG/960px-Backwashing_in_a_water_filtration_plant.JPG" data-alt="https://commons.wikimedia.org/wiki/Special:FilePath/Backwashing_in_a_water_filtration_plant.JPG?width=960" alt="Priehľadné filtračné kolóny, v ľavej prebieha pranie" loading="lazy" decoding="async"></a><a class="fo-fb" href="https://commons.wikimedia.org/wiki/File:Backwashing_in_a_water_filtration_plant.JPG" target="_blank" rel="noopener">Fotka sa tu nenačítala, otvoriť ju na Wikimedia Commons ↗</a><figcaption>Pranie protiprúdom na skúšobných filtračných kolónach úpravne: v ľavej kolóne práve prebieha pranie. <span class="fcr">Foto: Z22 · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener license">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Backwashing_in_a_water_filtration_plant.JPG" target="_blank" rel="noopener">Wikimedia Commons</a></span></figcaption></figure></div></div></div></article>
+
+<article class="q" id="v21" data-t="filtracne zariadenia rychlofilter tlakovy filter pomaly piesok gau dynasand navrh filtracna rychlost plocha pocet filtrov zrnitost vyska naplne pranie medzidno hlavice">
+<div class="qh"><span class="qn">21</span><h3>Filtrácia – zariadenia využívané vo filtrácii a základné parametre pre ich návrh</h3><button type="button" class="kn" aria-pressed="false">Viem to</button></div>
+<button type="button" class="rv">Ukáž odpoveď</button>
+<div class="ans">
+<p class="sh">Používajú sa <b>otvorené rýchlofiltre, tlakové filtre a pomalé pieskové filtre</b>, ďalej viacvrstvové filtre, filtre s GAU a kontinuálne prané filtre. Hlavné návrhové parametre: <b>filtračná rýchlosť vf = Q/A, plocha a počet filtrov, zrnitosť a výška náplne, max. tlaková strata a pranie</b>.</p>
+<div class="cols">
+<figure><div class="fig" data-d="v21"></div><figcaption>1 prítok, 2 žľab na pracie vody, 3 filtračná náplň, 4 podporná štrková vrstva, 5 medzidno s filtračnými hlavicami, 6 priestor pod medzidnom, 7 prívod pracej vody a vzduchu, 8 odtok filtrátu. Dole si spočítaj plochu filtrov.</figcaption></figure>
+<div class="tx">
+<h4>Zariadenia</h4>
+<ul class="chips"><li>otvorené rýchlofiltre</li><li>tlakové filtre</li><li>pomalé pieskové filtre</li><li>viacvrstvové filtre</li><li>filtre s GAU</li><li>kontinuálne prané (Dynasand)</li><li>naplavovacie a sviečkové</li><li>membránové moduly</li></ul>
+<h4>Návrhové parametre</h4>
+<ul>
+<li>filtračná rýchlosť vf = Q/A: pomalé 0,1–0,3 m/h, rýchle 5–15 m/h</li>
+<li>plocha a počet filtrov: min. 2, aby sa dalo prať bez prerušenia prevádzky</li>
+<li>zrnitosť náplne (efektívna veľkosť zŕn d₁₀, koeficient nerovnomernosti) a výška náplne (rýchle filtre asi 1–2 m)</li>
+<li>max. tlaková strata a dĺžka filtračného cyklu</li>
+<li>intenzita prania vodou a vzduchom, expanzia náplne asi 10–30 %</li>
+</ul>
+<div class="mem"><strong>Zapamätaj si</strong><b>A = Q / vf.</b> Rýchly filter 5–15 m/h, pomalý 0,1–0,3 m/h, aspoň 2 filtre.</div>
+</div></div><div class="fot"><p class="foh">Ako to vyzerá v skutočnosti</p><div class="fos"><figure class="fo" style="--r:1.523"><a class="fo-i" href="https://commons.wikimedia.org/wiki/File:Sand_filter.jpg" target="_blank" rel="noopener"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Sand_filter.jpg/960px-Sand_filter.jpg" data-alt="https://commons.wikimedia.org/wiki/Special:FilePath/Sand_filter.jpg?width=960" alt="Pieskové filtre na úpravni vody" loading="lazy" decoding="async"></a><a class="fo-fb" href="https://commons.wikimedia.org/wiki/File:Sand_filter.jpg" target="_blank" rel="noopener">Fotka sa tu nenačítala, otvoriť ju na Wikimedia Commons ↗</a><figcaption>Pieskové filtre na úpravni povrchovej vody. <span class="fcr">Foto: Alain Manceau · <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener license">CC BY-SA 3.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Sand_filter.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></span></figcaption></figure></div></div></div></article>
+
+<article class="q" id="v22" data-t="membranove procesy mikrofiltracia ultrafiltracia nanofiltracia reverzna osmoza mf uf nf ro velkost porov tlak odsolovanie">
+<div class="qh"><span class="qn">22</span><h3>Membránové procesy – vymenuj ich rozdelenie podľa veľkosti pórov membrány a použitého tlaku</h3><button type="button" class="kn" aria-pressed="false">Viem to</button></div>
+<button type="button" class="rv">Ukáž odpoveď</button>
+<div class="ans">
+<p class="sh">Od najväčších pórov po najmenšie: <b>mikrofiltrácia (MF), ultrafiltrácia (UF), nanofiltrácia (NF) a reverzná osmóza (RO)</b>. S menšími pórmi rastie potrebný tlak: pri MF stačí rádovo desatina MPa, RO potrebuje až jednotky MPa.</p>
+<div class="cols">
+<figure><div class="fig" data-d="v22"></div><figcaption>Vyber proces: hore vidíš rozsah pórov na logaritmickej stupnici, dole ktoré častice membrána zachytí a ktoré prejdú.</figcaption></figure>
+<div class="tx">
+<div class="tw2"><table class="stack"><thead><tr><th>Proces</th><th>Póry</th><th>Tlak</th><th>Zachytí</th></tr></thead><tbody>
+<tr><td data-l="Proces"><b>MF</b> mikrofiltrácia</td><td data-l="Póry">0,1–10 µm</td><td data-l="Tlak">asi 0,01–0,2 MPa</td><td data-l="Zachytí">suspendované látky, baktérie, prvoky</td></tr>
+<tr><td data-l="Proces"><b>UF</b> ultrafiltrácia</td><td data-l="Póry">0,01–0,1 µm</td><td data-l="Tlak">asi 0,1–0,5 MPa</td><td data-l="Zachytí">koloidy, makromolekuly, vírusy</td></tr>
+<tr><td data-l="Proces"><b>NF</b> nanofiltrácia</td><td data-l="Póry">asi 0,001–0,01 µm</td><td data-l="Tlak">asi 0,5–3 MPa</td><td data-l="Zachytí">dvojmocné ióny (tvrdosť), organické látky, pesticídy</td></tr>
+<tr><td data-l="Proces"><b>RO</b> reverzná osmóza</td><td data-l="Póry">pod 0,001 µm</td><td data-l="Tlak">asi 1–10 MPa</td><td data-l="Zachytí">jednomocné ióny, soli (odsoľovanie)</td></tr>
+</tbody></table></div>
+<p class="note">Elektrodialýza je tiež membránový proces, ale poháňa ju elektrické napätie, nie tlak.</p>
+<div class="mem"><strong>Zapamätaj si</strong><b>MF &gt; UF &gt; NF &gt; RO</b>: póry sa zmenšujú, tlak rastie. RO zachytí aj soli.</div>
+</div></div><div class="fot"><p class="foh">Ako to vyzerá v skutočnosti</p><div class="fos"><figure class="fo" style="--r:1.5"><a class="fo-i" href="https://commons.wikimedia.org/wiki/File:Ultrafiltration_Grundm%C3%BChle.jpg" target="_blank" rel="noopener"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Ultrafiltration_Grundm%C3%BChle.jpg/960px-Ultrafiltration_Grundm%C3%BChle.jpg" data-alt="https://commons.wikimedia.org/wiki/Special:FilePath/Ultrafiltration_Grundm%C3%BChle.jpg?width=960" alt="Rady ultrafiltračných modulov na úpravni vody" loading="lazy" decoding="async"></a><a class="fo-fb" href="https://commons.wikimedia.org/wiki/File:Ultrafiltration_Grundm%C3%BChle.jpg" target="_blank" rel="noopener">Fotka sa tu nenačítala, otvoriť ju na Wikimedia Commons ↗</a><figcaption>Ultrafiltrácia s výkonom 300 m³/h na úpravni Grundmühle (Nemecko). Membrány sú uložené v moduloch zoradených do radov. <span class="fcr">Foto: W.E.T. GmbH · licencia Attribution (voľné použitie s uvedením autora) · <a href="https://commons.wikimedia.org/wiki/File:Ultrafiltration_Grundm%C3%BChle.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></span></figcaption></figure></div></div></div></article>
+
+</div>
+</section>
+<section class="part pk" id="odkanalizovanie">
+<div class="ph"><div class="wrap"><h2>Časť odkanalizovanie</h2><p>20 otázok: stokové sústavy, návrhový dážď, povrchový odtok a jeho redukcia, objekty na sieti, ukazovatele znečistenia, čistiareň a kal.</p></div></div>
+<div class="wrap">
+
+<article class="q" id="k1" data-t="jednotna kanalizacna sustava stokova jednotny system splaskove dazdove odlahcenie delena oddielna">
+<div class="qh"><span class="qn">1</span><h3>Definujte jednotný kanalizačný systém</h3><button type="button" class="kn" aria-pressed="false">Viem to</button></div>
+<button type="button" class="rv">Ukáž odpoveď</button>
+<div class="ans">
+<p class="sh">Jednotná stoková sústava odvádza <b>jednou sieťou stôk spolu splaškové, priemyselné aj dažďové vody</b> na ČOV. Pri daždi sa prietok nad stanovenú hranicu <b>odľahčuje</b> odľahčovacími komorami do recipientu.</p>
+<div class="cols">
+<figure><div class="fig" data-d="k1"></div><figcaption>Prepni sústavu a počasie: v jednotnej sústave ide dažďová voda do tej istej stoky ako splašky.</figcaption></figure>
+<div class="tx">
+<ul><li>Stoky sa dimenzujú hlavne na dažďový prietok, preto majú veľké profily.</li><li>Za sucha tečie len malý prietok splaškov, pri daždi sa prietok mnohonásobne zvýši.</li><li>Opakom je <b>delená sústava</b>: samostatná splašková a dažďová sieť.</li></ul>
+<div class="tw2"><table><thead><tr><th>Výhody</th><th>Nevýhody</th></tr></thead><tbody>
+<tr><td>jedna sieť, nižšie náklady, menej miesta v uliciach</td><td>pri odľahčení ide znečistená voda do toku</td></tr>
+<tr><td>dážď stoky prepláchne</td><td>kolísanie prítoku na ČOV</td></tr>
+<tr><td>jednoduché pripojenie objektov</td><td>za sucha malé rýchlosti a usadzovanie</td></tr>
+</tbody></table></div>
+<div class="mem"><strong>Zapamätaj si</strong>Jednotná = <b>jedna stoka pre všetko + odľahčovacie komory</b>. Delená = dve siete.</div>
+</div></div></div></article>
+
+<article class="q" id="k2" data-t="rozdelenie potrubi stok podla velkosti neprielezne prielezne priechodne vajcovity profil kmenova hlavna ulicna stoka zberac pripojka dn 300">
+<div class="qh"><span class="qn">2</span><h3>Aké je rozdelenie potrubí stôk podľa veľkosti?</h3><button type="button" class="kn" aria-pressed="false">Viem to</button></div>
+<button type="button" class="rv">Ukáž odpoveď</button>
+<div class="ans">
+<p class="sh">Podľa vnútornej výšky profilu sú stoky <b>neprielezné</b> (zhruba do 1,0 m), <b>prielezné</b> (asi 1,0–1,5 m) a <b>priechodné</b> (nad 1,5 m). Podľa významu v sieti: <b>prípojky → uličné stoky → hlavné stoky → kmeňové stoky (zberače)</b>.</p>
+<div class="cols">
+<figure><div class="fig" data-d="k2"></div><figcaption>Profily v rovnakej mierke ako človek vysoký 1,75 m. Dole hierarchia siete: čím ďalej po prúde, tým väčší profil.</figcaption></figure>
+<div class="tx">
+<ul>
+<li><b>Neprielezné</b> – bežné kruhové stoky menších priemerov, čistia a kontrolujú sa len zo šácht (kamerou, preplachom).</li>
+<li><b>Prielezné</b> – človek nimi prelezie v predklone, napr. vajcovitý profil 800/1200.</li>
+<li><b>Priechodné</b> – človek nimi prejde vzpriamene, napr. vajcovitý profil 1400/2100.</li>
+</ul>
+<p>Z podkladov k cvičeniam: najmenšia verejná stoka je <b>DN 300</b>, šachty najviac po 50 m a pri každej zmene smeru alebo sklonu.</p>
+<p class="note">Hranice medzi skupinami sa v literatúre mierne líšia (napr. 0,8 / 1,0 / 1,5 / 1,8 m). Pred skúškou ich over v prednáške.</p>
+<div class="mem"><strong>Zapamätaj si</strong><b>Neprielezná – prielezná – priechodná.</b> Najmenšia verejná stoka DN 300.</div>
+</div></div><div class="fot"><p class="foh">Ako to vyzerá v skutočnosti</p><div class="fos"><figure class="fo" style="--r:0.666"><a class="fo-i" href="https://commons.wikimedia.org/wiki/File:Brightons_Victorian_sewage_tunnel.jpg" target="_blank" rel="noopener"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Brightons_Victorian_sewage_tunnel.jpg/960px-Brightons_Victorian_sewage_tunnel.jpg" data-alt="https://commons.wikimedia.org/wiki/Special:FilePath/Brightons_Victorian_sewage_tunnel.jpg?width=960" alt="Murovaná stoka vajcového profilu" loading="lazy" decoding="async"></a><a class="fo-fb" href="https://commons.wikimedia.org/wiki/File:Brightons_Victorian_sewage_tunnel.jpg" target="_blank" rel="noopener">Fotka sa tu nenačítala, otvoriť ju na Wikimedia Commons ↗</a><figcaption>Vajcový profil stoky z 19. storočia (Brighton): úzke dno udrží dostatočnú rýchlosť aj pri malom prietoku, takže sa neusadzujú kaly. <span class="fcr">Foto: Les Chatfield · <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener license">CC BY 2.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Brightons_Victorian_sewage_tunnel.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></span></figcaption></figure></div></div></div></article>
+
+<article class="q" id="k3" data-t="periodicita doba opakovania p = 1/n navrhovy dazd intenzita uroven ochrany en 752">
+<div class="qh"><span class="qn">3</span><h3>Čo je to periodicita a na čo nám slúži tento parameter?</h3><button type="button" class="kn" aria-pressed="false">Viem to</button></div>
+<button type="button" class="rv">Ukáž odpoveď</button>
+<div class="ans">
+<p class="sh">Periodicita <b>p</b> je <b>priemerný počet prípadov za rok</b>, keď sa dážď danej intenzity a trvania dosiahne alebo prekročí: <b>p = 1/N</b> (N = doba opakovania v rokoch). Slúži na <b>voľbu návrhového dažďa</b>, teda na zvolenie úrovne ochrany územia pred preťažením stokovej siete.</p>
+<div class="cols">
+<figure><div class="fig" data-d="k3"></div><figcaption>Vyber periodicitu: na 20-ročnom páse uvidíš, koľkokrát sa taký dážď v priemere vyskytne, a ako sa mení návrhová intenzita (relatívne).</figcaption></figure>
+<div class="tx">
+<ul><li>p = 1 → raz za rok, p = 0,5 → raz za 2 roky, p = 0,2 → raz za 5 rokov</li><li>menšia periodicita = zriedkavejší, silnejší dážď = väčšie potrubie a vyššia ochrana</li><li>volí sa podľa charakteru územia: vyššia ochrana pre centrá miest, podjazdy a dôležité objekty</li></ul>
+<h4>Orientačne podľa STN EN 752 (návrh bez preťaženia)</h4>
+<div class="tw2"><table><thead><tr><th>Územie</th><th>Návrhový dážď</th></tr></thead><tbody>
+<tr><td>vidiecke oblasti</td><td class="n">1 za 1 rok</td></tr>
+<tr><td>obytné oblasti</td><td class="n">1 za 2 roky</td></tr>
+<tr><td>centrá miest, priemysel, obchod</td><td class="n">1 za 2 až 5 rokov</td></tr>
+<tr><td>podzemné dráhy, podjazdy</td><td class="n">1 za 10 rokov</td></tr>
+</tbody></table></div>
+<div class="mem"><strong>Zapamätaj si</strong><b>p = 1/N.</b> p = 0,2 → raz za 5 rokov. Menšie p = silnejší dážď = väčšie potrubie.</div>
+</div></div></div></article>
+
+<article class="q" id="k4" data-t="modelove daze blokovy sifaldov chicagsky keifer chu desbordes euler historicky nameraný zrazkove rady hyetogram idf">
+<div class="qh"><span class="qn">4</span><h3>Aké modelové dažde používané pri návrhu a posudzovaní stokových sietí poznáte?</h3><button type="button" class="kn" aria-pressed="false">Viem to</button></div>
+<button type="button" class="rv">Ukáž odpoveď</button>
+<div class="ans">
+<p class="sh"><b>Blokový dážď</b> s konštantnou intenzitou z IDF kriviek, <b>Šifaldov dážď</b>, <b>Chicagský dážď (Keifer–Chu)</b>, <b>Desbordesov dážď</b>, <b>Eulerov dážď typu II</b> a <b>historické (namerané) dažde a zrážkové rady</b> pre hydrodynamické modely.</p>
+<div class="cols">
+<figure><div class="fig" data-d="k4"></div><figcaption>Hyetogramy: ako sa v čase mení intenzita jednotlivých modelových dažďov (schematicky).</figcaption></figure>
+<div class="tx">
+<div class="tw2"><table class="stack"><thead><tr><th>Dážď</th><th>Tvar a použitie</th></tr></thead><tbody>
+<tr><td data-l="Dážď"><b>Blokový</b></td><td data-l="Tvar">konštantná intenzita počas celého trvania; návrh racionálnou metódou</td></tr>
+<tr><td data-l="Dážď"><b>Šifaldov</b></td><td data-l="Tvar">syntetický dážď s nástupom, intenzívnym jadrom a doznievaním</td></tr>
+<tr><td data-l="Dážď"><b>Chicagský</b></td><td data-l="Tvar">syntetický hyetogram z IDF kriviek s výrazným vrcholom</td></tr>
+<tr><td data-l="Dážď"><b>Desbordesov</b></td><td data-l="Tvar">dvojitý trojuholník: nízka základná a krátka intenzívna časť</td></tr>
+<tr><td data-l="Dážď"><b>Eulerov typ II</b></td><td data-l="Tvar">vrchol v prvej tretine trvania, odvodený z IDF kriviek</td></tr>
+<tr><td data-l="Dážď"><b>Historický</b></td><td data-l="Tvar">skutočné namerané dažde a dlhé zrážkové rady na posúdenie siete modelom</td></tr>
+</tbody></table></div>
+<div class="mem"><strong>Zapamätaj si</strong>Návrh: <b>blokový</b> dážď. Posudzovanie modelom: <b>Šifalda, Chicago, Desbordes, Euler, historické dažde</b>.</div>
+</div></div><div class="fot"><p class="foh">Ako to vyzerá v skutočnosti</p><div class="fos"><figure class="fo" style="--r:1.325"><a class="fo-i" href="https://commons.wikimedia.org/wiki/File:Tipping_Bucket_Recorder.JPG" target="_blank" rel="noopener"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Tipping_Bucket_Recorder.JPG/960px-Tipping_Bucket_Recorder.JPG" data-alt="https://commons.wikimedia.org/wiki/Special:FilePath/Tipping_Bucket_Recorder.JPG?width=960" alt="Registračný zrážkomer s bubnom na záznam" loading="lazy" decoding="async"></a><a class="fo-fb" href="https://commons.wikimedia.org/wiki/File:Tipping_Bucket_Recorder.JPG" target="_blank" rel="noopener">Fotka sa tu nenačítala, otvoriť ju na Wikimedia Commons ↗</a><figcaption>Registračný člnkový zrážkomer: pero zapisuje na bubon priebeh dažďa v čase. Z takého záznamu sa zostavuje hyetogram. <span class="fcr">Foto: CambridgeBayWeather · voľné dielo (public domain) · <a href="https://commons.wikimedia.org/wiki/File:Tipping_Bucket_Recorder.JPG" target="_blank" rel="noopener">Wikimedia Commons</a></span></figcaption></figure></div></div></div></article>
+
+<article class="q" id="k5" data-t="metoda medznych intenzit racionalna navrh jednotnej kanalizacie sr doba dotoku q = psi s q hydrodynamicky model swmm">
+<div class="qh"><span class="qn">5</span><h3>Aká metóda sa používa pri návrhu jednotnej kanalizácie na území SR?</h3><button type="button" class="kn" aria-pressed="false">Viem to</button></div>
+<button type="button" class="rv">Ukáž odpoveď</button>
+<div class="ans">
+<p class="sh">Používa sa <b>metóda medzných intenzít</b> (racionálna metóda): <b>Q = Ψ · S · q</b>, kde intenzita q patrí dažďu, ktorého <b>trvanie sa rovná dobe dotoku</b> do posudzovaného profilu. Väčšie siete sa posudzujú <b>hydrodynamickými modelmi</b> (napr. SWMM, MIKE URBAN).</p>
+<div class="cols">
+<figure><div class="fig" data-d="k5"></div><figcaption>Vyber profil: zvýrazní sa plocha nad ním, z doby dotoku sa na krivke odčíta intenzita q a vypočíta sa prietok Q.</figcaption></figure>
+<div class="tx">
+<h4>Postup</h4>
+<ol><li>rozdeliť územie na okrsky a určiť ich plochu S a odtokový koeficient Ψ</li><li>v každom profile sčítať redukovanú plochu Sr = Σ Ψ·S nad ním</li><li>určiť dobu dotoku t do profilu (povrchový dotok + čas prietoku stokami Σtsk)</li><li>pre t a zvolenú periodicitu odčítať intenzitu q</li><li>Q = Sr · q, navrhnúť profil a overiť rýchlosť</li></ol>
+<p><b>Prečo „medzná“:</b> najväčší prietok vznikne pri daždi, ktorý trvá práve tak dlho, aby do profilu stihla pritekať voda z celej plochy. Kratší dážď je síce intenzívnejší, ale nezachytí celé povodie.</p>
+<p class="note">Takto je postavená aj dimenzačná tabuľka JSS v semestrálnom zadaní (stĺpce Ψ, Ss, Sr, ΣSr, q, tsk, Σtsk).</p>
+<div class="mem"><strong>Zapamätaj si</strong><b>Q = Ψ·S·q(t)</b>, t = doba dotoku. Po prúde: dlhší dážď, menšia q, ale väčšia plocha.</div>
+</div></div></div></article>
+
+<article class="q" id="k6" data-t="odtokovy koeficient sucinitel odtoku psi redukovana plocha sr strecha asfalt dlazba zelen les">
+<div class="qh"><span class="qn">6</span><h3>Definujte, čo je to odtokový koeficient</h3><button type="button" class="kn" aria-pressed="false">Viem to</button></div>
+<button type="button" class="rv">Ukáž odpoveď</button>
+<div class="ans">
+<p class="sh">Odtokový koeficient <b>Ψ</b> je <b>pomer objemu (prietoku) povrchového odtoku k objemu zrážky</b>, ktorá spadla na danú plochu; Ψ = 0 až 1. Závisí od druhu povrchu, sklonu, intenzity a trvania dažďa a nasýtenia pôdy. <b>Redukovaná plocha Sr = Ψ · S</b>.</p>
+<div class="cols">
+<figure><div class="fig" data-d="k6"></div><figcaption>Z nepriepustnej strechy takmer všetko odtečie, v lese takmer nič. Pod schémou si poskladaj vlastné povodie.</figcaption></figure>
+<div class="tx">
+<div class="tw2"><table><thead><tr><th>Povrch (podľa podkladov z cvičení)</th><th>Ψ</th></tr></thead><tbody>
+<tr><td>strechy, asfalt, betón, dlažba so zaliatymi škárami</td><td class="n">0,9</td></tr>
+<tr><td>penetračný makadam</td><td class="n">0,7–0,9</td></tr>
+<tr><td>dlažba so zapieskovanými škárami</td><td class="n">0,5–0,7</td></tr>
+<tr><td>štrkové plochy</td><td class="n">0,3–0,5</td></tr>
+<tr><td>nezastavané plochy</td><td class="n">0,2–0,3</td></tr>
+<tr><td>cintoríny, sady, ihriská</td><td class="n">0,1–0,2</td></tr>
+<tr><td>zelené pásy, polia, lúky</td><td class="n">0,05–0,15</td></tr>
+<tr><td>lesy</td><td class="n">0–0,1</td></tr>
+</tbody></table></div>
+<p class="note">Rozsah platí od roviny (sklon do 1 %) po prudký svah (nad 5 %).</p>
+<div class="mem"><strong>Zapamätaj si</strong><b>Ψ = V odtoku / V zrážky.</b> Strecha a asfalt 0,9; tráva 0,05–0,15; les 0–0,1.</div>
+</div></div></div></article>
+
+<article class="q" id="k7" data-t="redukcia pritoku povrchoveho odtoku vsakovanie retencia akumulacia zelena strecha priepustna dlazba dazdova zahrada nadrz regulovany odtok modrozelena infrastruktura">
+<div class="qh"><span class="qn">7</span><h3>Definujte, akými minimálne 3 spôsobmi je možné redukovať prítok vody z povrchového odtoku do kanalizácie</h3><button type="button" class="kn" aria-pressed="false">Viem to</button></div>
+<button type="button" class="rv">Ukáž odpoveď</button>
+<div class="ans">
+<p class="sh"><b>Vsakovanie</b> (studne, priekopy, bloky), <b>retencia a akumulácia na pozemku</b> (nádrže, využitie dažďovej vody), <b>zelené strechy</b>, <b>priepustné spevnené plochy</b>, <b>odpojenie striech</b> a <b>regulovaný odtok</b> cez škrtiaci orgán.</p>
+<div class="cols">
+<figure><div class="fig" data-d="k7"></div><figcaption>Prepni opatrenia: odtok z pozemku do kanalizácie je menší a prichádza neskôr (graf vpravo hore).</figcaption></figure>
+<div class="tx">
+<ul>
+<li><b>Vsakovanie:</b> vsakovacie studne, priekopy, ryhy, podzemné bloky, plošné vsakovanie, dažďové záhrady.</li>
+<li><b>Retencia a akumulácia:</b> nádrže na pozemku, využitie dažďovej vody na polievanie a splachovanie.</li>
+<li><b>Zelené (vegetačné) strechy:</b> zadržia a odparia časť zrážky.</li>
+<li><b>Priepustné povrchy:</b> zatrávňovacie dlaždice, priepustná dlažba, štrkové plochy.</li>
+<li><b>Odpojenie striech</b> a odvedenie vody na zeleň, otvorené rigoly, retenčné priekopy.</li>
+<li><b>Regulovaný odtok:</b> retenčný objem so škrtiacim orgánom; čistú dažďovú vodu odviesť priamo do toku.</li>
+</ul>
+<div class="mem"><strong>Zapamätaj si</strong>Dážď <b>zadrž, vsiakni, využi</b> – až zvyšok pusti do stoky.</div>
+</div></div><div class="fot"><p class="foh">Ako to vyzerá v skutočnosti</p><div class="fos"><figure class="fo" style="--r:1.5"><a class="fo-i" href="https://commons.wikimedia.org/wiki/File:Sky_Garden_Adnams_Brewery_Green_Roof.jpg" target="_blank" rel="noopener"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Sky_Garden_Adnams_Brewery_Green_Roof.jpg/960px-Sky_Garden_Adnams_Brewery_Green_Roof.jpg" data-alt="https://commons.wikimedia.org/wiki/Special:FilePath/Sky_Garden_Adnams_Brewery_Green_Roof.jpg?width=960" alt="Veľká zelená strecha porastená rozchodníkmi" loading="lazy" decoding="async"></a><a class="fo-fb" href="https://commons.wikimedia.org/wiki/File:Sky_Garden_Adnams_Brewery_Green_Roof.jpg" target="_blank" rel="noopener">Fotka sa tu nenačítala, otvoriť ju na Wikimedia Commons ↗</a><figcaption>Extenzívna zelená strecha s rozchodníkmi: rastliny a substrát zadržia časť zrážky a spomalia odtok do kanalizácie. <span class="fcr">Foto: Sky Garden Ltd · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener license">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Sky_Garden_Adnams_Brewery_Green_Roof.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></span></figcaption></figure></div></div></div></article>
+
+<article class="q" id="k8" data-t="podmienky vsakovania koeficient filtracie kf priepustnost hladina podzemnej vody 1 m predcistenie odlucovac ochranne pasmo vodneho zdroja odstup od budovy hydrogeologicky posudok">
+<div class="qh"><span class="qn">8</span><h3>Aké sú podmienky vsakovania vody z povrchového odtoku? (min. 3 podmienky)</h3><button type="button" class="kn" aria-pressed="false">Viem to</button></div>
+<button type="button" class="rv">Ukáž odpoveď</button>
+<div class="ans">
+<p class="sh">1. <b>Dostatočná priepustnosť</b> horniny (kf asi 10⁻³ až 10⁻⁶ m/s). 2. <b>Dno zariadenia aspoň 1 m nad max. hladinou podzemnej vody.</b> 3. <b>Vhodná kvalita vody</b> (voda z komunikácií po predčistení). 4. <b>Vhodná lokalita</b> mimo ochranných pásiem vodných zdrojov, s odstupom od budov. 5. Hydrogeologický posudok a povolenie.</p>
+<div class="cols">
+<figure><div class="fig" data-d="k8"></div><figcaption>Čísla v reze zodpovedajú podmienkam. Dole stupnica koeficientu filtrácie: vsakovať sa dá v strednej oblasti.</figcaption></figure>
+<div class="tx">
+<ol>
+<li><b>Priepustnosť:</b> pri menšom kf voda nestihne vsiaknuť, pri väčšom sa nestihne prečistiť.</li>
+<li><b>Nenasýtená zóna:</b> dno vsakovacieho zariadenia aspoň 1 m nad max. hladinou podzemnej vody, aby sa voda v pôde prečistila.</li>
+<li><b>Kvalita vody:</b> vsakuje sa málo znečistená voda (strechy); voda z komunikácií a parkovísk až po predčistení (odlučovač ropných látok, filter).</li>
+<li><b>Odstup od budov</b> a hraníc pozemku, aby voda nepodmáčala základy.</li>
+<li><b>Lokalita:</b> mimo ochranných pásiem vodných zdrojov, starých environmentálnych záťaží a zosuvných území; hydrogeologický posudok a povolenie orgánu štátnej vodnej správy.</li>
+</ol>
+<div class="mem"><strong>Zapamätaj si</strong><b>Priepustnosť, 1 m nad hladinou podzemnej vody, čistá voda, správne miesto.</b></div>
+</div></div></div></article>
+
+<article class="q" id="k9" data-t="detencna dazdova nadrz retencna zdrz kulminacia hydrogram regulovany odtok first flush prva vlna">
+<div class="qh"><span class="qn">9</span><h3>Na čo slúži detenčná dažďová nádrž?</h3><button type="button" class="kn" aria-pressed="false">Viem to</button></div>
+<button type="button" class="rv">Ukáž odpoveď</button>
+<div class="ans">
+<p class="sh">Detenčná (retenčná) nádrž <b>dočasne zadrží časť dažďového odtoku</b> a po odznení dažďa ho <b>regulovane vypúšťa</b>. Zníži kulminačný prietok, chráni sieť pred preťažením a na jednotnej kanalizácii zachytí prvú, najviac znečistenú vlnu.</p>
+<div class="cols">
+<figure><div class="fig" data-d="k9"></div><figcaption>Zmeň povolený odtok: čím menej smie odtekať, tým väčší objem treba zadržať (červená plocha). Nádrž vpravo sa plní a prázdni podľa času.</figcaption></figure>
+<div class="tx">
+<ul>
+<li>zníži kulminačný prietok, takže stoky pod nádržou môžu mať menší profil</li>
+<li>chráni sieť a územie pred preťažením a zaplavením</li>
+<li>na jednotnej kanalizácii zachytí prvú, najviac znečistenú vlnu (first flush)</li>
+<li>zníži počet a objem odľahčení do toku</li>
+<li>v pokojnej vode sa časť nečistôt usadí</li>
+</ul>
+<p>Potrebný objem = plocha medzi hydrogramom prítoku a povoleným odtokom.</p>
+<div class="mem"><strong>Zapamätaj si</strong>Detenčná nádrž <b>zreže špičku</b> hydrogramu. Objem = to, čo je nad povoleným odtokom.</div>
+</div></div><div class="fot"><p class="foh">Ako to vyzerá v skutočnosti</p><div class="fos"><figure class="fo" style="--r:1.457"><a class="fo-i" href="https://commons.wikimedia.org/wiki/File:Regenr%C3%BCckhaltebecken_Alfred-D%C3%B6blin-Stra%C3%9Fe_Berlin-Marzahn.jpg" target="_blank" rel="noopener"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Regenr%C3%BCckhaltebecken_Alfred-D%C3%B6blin-Stra%C3%9Fe_Berlin-Marzahn.jpg/960px-Regenr%C3%BCckhaltebecken_Alfred-D%C3%B6blin-Stra%C3%9Fe_Berlin-Marzahn.jpg" data-alt="https://commons.wikimedia.org/wiki/Special:FilePath/Regenr%C3%BCckhaltebecken_Alfred-D%C3%B6blin-Stra%C3%9Fe_Berlin-Marzahn.jpg?width=960" alt="Otvorená retenčná nádrž medzi domami" loading="lazy" decoding="async"></a><a class="fo-fb" href="https://commons.wikimedia.org/wiki/File:Regenr%C3%BCckhaltebecken_Alfred-D%C3%B6blin-Stra%C3%9Fe_Berlin-Marzahn.jpg" target="_blank" rel="noopener">Fotka sa tu nenačítala, otvoriť ju na Wikimedia Commons ↗</a><figcaption>Otvorená retenčná nádrž v sídlisku (Berlín-Marzahn): zachytí špičku dažďového odtoku a odpúšťa ju regulovane. <span class="fcr">Foto: Singlespeedfahrer · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener license">CC0</a> · <a href="https://commons.wikimedia.org/wiki/File:Regenr%C3%BCckhaltebecken_Alfred-D%C3%B6blin-Stra%C3%9Fe_Berlin-Marzahn.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></span></figcaption></figure><figure class="fo" style="--r:0.75"><a class="fo-i" href="https://commons.wikimedia.org/wiki/File:Unterirdisches_Regen%C3%BCberlaufbecken_im_Gesundbrunnen.jpeg" target="_blank" rel="noopener"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Unterirdisches_Regen%C3%BCberlaufbecken_im_Gesundbrunnen.jpeg/960px-Unterirdisches_Regen%C3%BCberlaufbecken_im_Gesundbrunnen.jpeg" data-alt="https://commons.wikimedia.org/wiki/Special:FilePath/Unterirdisches_Regen%C3%BCberlaufbecken_im_Gesundbrunnen.jpeg?width=960" alt="Stavenisko podzemnej dažďovej nádrže" loading="lazy" decoding="async"></a><a class="fo-fb" href="https://commons.wikimedia.org/wiki/File:Unterirdisches_Regen%C3%BCberlaufbecken_im_Gesundbrunnen.jpeg" target="_blank" rel="noopener">Fotka sa tu nenačítala, otvoriť ju na Wikimedia Commons ↗</a><figcaption>Sanácia podzemnej dažďovej nádrže na jednotnej kanalizácii (Berlín, 2019). <span class="fcr">Foto: Berlinschneid · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener license">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Unterirdisches_Regen%C3%BCberlaufbecken_im_Gesundbrunnen.jpeg" target="_blank" rel="noopener">Wikimedia Commons</a></span></figcaption></figure></div></div></div></article>
+
+<article class="q" id="k10" data-t="odlahcovacia komora princip kriticky prietok qk prepadova hrana bocny prepad skrtiaca trat riediaci pomer recipient">
+<div class="qh"><span class="qn">10</span><h3>Princíp fungovania odľahčovacej komory</h3><button type="button" class="kn" aria-pressed="false">Viem to</button></div>
+<button type="button" class="rv">Ukáž odpoveď</button>
+<div class="ans">
+<p class="sh">Odľahčovacia komora na jednotnej kanalizácii <b>delí prietok</b>: do <b>kritického prietoku Qk</b> všetka voda pokračuje <b>škrtiacou traťou na ČOV</b>. Prietok nad Qk sa <b>preleje cez prepadovú hranu</b> do odľahčovacieho potrubia a odtečie do recipientu.</p>
+<div class="cols">
+<figure><div class="fig" data-d="k10"></div><figcaption>Zvyšuj prietok: kým je Q menší ako Qk, všetko ide na ČOV. Po prekročení Qk sa voda prelieva do toku.</figcaption></figure>
+<div class="tx">
+<ul>
+<li>Hrana prepadu je osadená tak, aby sa pri Qk ešte neprelievala.</li>
+<li>Škrtiaca trať obmedzí prietok na ČOV približne na Qk.</li>
+<li>Qk sa určí ako násobok bezdažďového prietoku podľa požadovaného riediaceho pomeru.</li>
+</ul>
+<h4>Typy</h4>
+<ul class="chips"><li>s bočným prepadom</li><li>s čelným prepadom</li><li>so škrtiacou traťou</li><li>skoková (otvor v dne)</li><li>vírový separátor</li></ul>
+<p class="note">Konkrétny riediaci pomer a výpočet Qk si over v prednáške.</p>
+<div class="mem"><strong>Zapamätaj si</strong>Do Qk → <b>ČOV</b>, nad Qk → <b>tok</b>.</div>
+</div></div><div class="fot"><p class="foh">Ako to vyzerá v skutočnosti</p><div class="fos"><figure class="fo" style="--r:0.75"><a class="fo-i" href="https://commons.wikimedia.org/wiki/File:Binzenl%C3%B6chlesgraben%2C_Regen%C3%BCberlauf_Kanalisation_Bauschlott.jpg" target="_blank" rel="noopener"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Binzenl%C3%B6chlesgraben%2C_Regen%C3%BCberlauf_Kanalisation_Bauschlott.jpg/960px-Binzenl%C3%B6chlesgraben%2C_Regen%C3%BCberlauf_Kanalisation_Bauschlott.jpg" data-alt="https://commons.wikimedia.org/wiki/Special:FilePath/Binzenl%C3%B6chlesgraben%2C_Regen%C3%BCberlauf_Kanalisation_Bauschlott.jpg?width=960" alt="Výustný objekt odľahčenia kanalizácie do potoka" loading="lazy" decoding="async"></a><a class="fo-fb" href="https://commons.wikimedia.org/wiki/File:Binzenl%C3%B6chlesgraben%2C_Regen%C3%BCberlauf_Kanalisation_Bauschlott.jpg" target="_blank" rel="noopener">Fotka sa tu nenačítala, otvoriť ju na Wikimedia Commons ↗</a><figcaption>Výust odľahčenia jednotnej kanalizácie do potoka (Bauschlott, Nemecko). Sem odteká nariedená zmes, keď prietok prekročí kapacitu odtoku na ČOV. <span class="fcr">Foto: Hozro · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener license">CC0</a> · <a href="https://commons.wikimedia.org/wiki/File:Binzenl%C3%B6chlesgraben%2C_Regen%C3%BCberlauf_Kanalisation_Bauschlott.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></span></figcaption></figure></div></div></div></article>
+
+<article class="q" id="k11" data-t="typy ulicnych vpusti mrezova dnova obrubnikova bocna kombinovana kalovy kos zapachova uzavierka horska liniovy odvodnovac">
+<div class="qh"><span class="qn">11</span><h3>Aké 3 typy uličných vpustí poznáme?</h3><button type="button" class="kn" aria-pressed="false">Viem to</button></div>
+<button type="button" class="rv">Ukáž odpoveď</button>
+<div class="ans">
+<p class="sh"><b>Mrežové (dnové)</b> s mrežou v rigole, <b>obrubníkové (bočné)</b> s otvorom v obrubníku a <b>kombinované</b>, ktoré majú mrežu aj otvor v obrubníku.</p>
+<div class="cols">
+<figure><div class="fig" data-d="k11"></div><figcaption>Tri typy v reze kolmo na obrubník. Vo vnútri sú ukázané varianty: kalový kôš, kalový priestor a zápachová uzávierka.</figcaption></figure>
+<div class="tx">
+<ul>
+<li><b>Mrežová (dnová):</b> vodorovná mreža v rigole alebo vozovke; zachytí veľa vody, ale môže sa upchať lístím.</li>
+<li><b>Obrubníková (bočná):</b> vtokový otvor v obrubníku; neupcháva sa tak ľahko, ale pri veľkom sklone ulice voda prebehne okolo.</li>
+<li><b>Kombinovaná:</b> mreža aj otvor v obrubníku, spoľahlivejšia.</li>
+</ul>
+<p>Vo vnútri vpuste býva <b>kalový kôš</b> alebo kalový priestor na piesok a lístie, prípadne <b>zápachová uzávierka</b>. Osobitne sa používajú horské vpuste a líniové (žľabové) odvodňovače.</p>
+<div class="mem"><strong>Zapamätaj si</strong><b>Mreža – obrubník – kombinácia.</b></div>
+</div></div><div class="fot"><p class="foh">Ako to vyzerá v skutočnosti</p><div class="fos"><figure class="fo" style="--r:1.504"><a class="fo-i" href="https://commons.wikimedia.org/wiki/File:2020042606_Gully_grosser_garten_2020.jpg" target="_blank" rel="noopener"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/2020042606_Gully_grosser_garten_2020.jpg/960px-2020042606_Gully_grosser_garten_2020.jpg" data-alt="https://commons.wikimedia.org/wiki/Special:FilePath/2020042606_Gully_grosser_garten_2020.jpg?width=960" alt="Uličná vpusť s mrežou" loading="lazy" decoding="async"></a><a class="fo-fb" href="https://commons.wikimedia.org/wiki/File:2020042606_Gully_grosser_garten_2020.jpg" target="_blank" rel="noopener">Fotka sa tu nenačítala, otvoriť ju na Wikimedia Commons ↗</a><figcaption>Uličná vpusť v parku Großer Garten (Drážďany): voda steká cez mrežu do vpusti a odtiaľ prípojkou do stoky. <span class="fcr">Foto: VSchagow · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener license">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:2020042606_Gully_grosser_garten_2020.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></span></figcaption></figure></div></div></div></article>
+
+<article class="q" id="k12" data-t="plavajuce necistoty odlahcovacia komora norna stena ponorna stena cesle sita virovy separator">
+<div class="qh"><span class="qn">12</span><h3>Akým spôsobom sa zachytávajú plávajúce nečistoty v odľahčovacích komorách?</h3><button type="button" class="kn" aria-pressed="false">Viem to</button></div>
+<button type="button" class="rv">Ukáž odpoveď</button>
+<div class="ans">
+<p class="sh">Hlavne <b>nornou (ponornou) stenou</b> pred prepadovou hranou: voda prechádza pod ňou, plávajúce nečistoty zostanú v prúde na ČOV. Ďalej sa používajú <b>česle a sitá na prepade</b> a <b>vírové separátory</b>.</p>
+<div class="cols">
+<figure><div class="fig" data-d="k12"></div><figcaption>Prepni nornú stenu: bez nej odplávajú plasty a lístie cez prepad do rieky.</figcaption></figure>
+<div class="tx">
+<ul>
+<li><b>Norná (ponorná) stena</b> pred prepadovou hranou – siaha pod hladinu, plávajúce látky zadrží.</li>
+<li><b>Česle a sitá</b> na prepade alebo v odľahčovacom potrubí – statické, mechanicky stierané, samočistiace, rotačné bubnové sitá.</li>
+<li><b>Vírové separátory</b> – plávajúce aj usaditeľné látky sa sústredia v strede a odvedú na ČOV.</li>
+<li>Vhodné hydraulické usporiadanie komory: upokojenie prúdu, ponorený odtok.</li>
+</ul>
+<div class="mem"><strong>Zapamätaj si</strong><b>Norná stena</b> = doska ponorená pod hladinu tesne pred prepadom.</div>
+</div></div><div class="fot"><p class="foh">Ako to vyzerá v skutočnosti</p><div class="fos"><figure class="fo" style="--r:0.75"><a class="fo-i" href="https://commons.wikimedia.org/wiki/File:Clarifier_detail.jpg" target="_blank" rel="noopener"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Clarifier_detail.jpg/960px-Clarifier_detail.jpg" data-alt="https://commons.wikimedia.org/wiki/Special:FilePath/Clarifier_detail.jpg?width=960" alt="Okraj dosadzovacej nádrže s prepadom" loading="lazy" decoding="async"></a><a class="fo-fb" href="https://commons.wikimedia.org/wiki/File:Clarifier_detail.jpg" target="_blank" rel="noopener">Fotka sa tu nenačítala, otvoriť ju na Wikimedia Commons ↗</a><figcaption>Detail okraja dosadzovacej nádrže: zúbkovaný prepad do odtokového žľabu a norná stena, ktorá zadrží plávajúce látky. <span class="fcr">Foto: Annabel · <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener license">CC BY-SA 3.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Clarifier_detail.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></span></figcaption></figure></div></div></div></article>
+
+<article class="q" id="k13" data-t="fyzikalne ukazovatele znecistenia odpadovych vod teplota farba zakal pach nerozpustene latky nl usaditelne imhoffov kuzel rozpustene celkove latky vodivost">
+<div class="qh"><span class="qn">13</span><h3>Fyzikálne ukazovatele znečistenia odpadových vôd (min. 3)</h3><button type="button" class="kn" aria-pressed="false">Viem to</button></div>
+<button type="button" class="rv">Ukáž odpoveď</button>
+<div class="ans">
+<p class="sh"><b>Teplota, farba, zákal (priehľadnosť), pach, nerozpustené látky (NL), usaditeľné látky, rozpustené a celkové látky a elektrická vodivosť.</b></p>
+<div class="cols">
+<figure><div class="fig" data-d="k13"></div><figcaption>Ako sa merajú: v Imhoffovom kuželi sa za 2 hodiny usadí podiel usaditeľných látok.</figcaption></figure>
+<div class="tx">
+<div class="tw2"><table class="stack"><thead><tr><th>Ukazovateľ</th><th>Ako sa určí</th><th>Jednotka</th></tr></thead><tbody>
+<tr><td data-l="Ukazovateľ">teplota</td><td data-l="Ako">teplomer</td><td data-l="Jednotka">°C</td></tr>
+<tr><td data-l="Ukazovateľ">farba, zákal</td><td data-l="Ako">porovnanie, zákalomer, priehľadnosť</td><td data-l="Jednotka">–</td></tr>
+<tr><td data-l="Ukazovateľ">pach</td><td data-l="Ako">čuchom, druh a stupeň</td><td data-l="Jednotka">–</td></tr>
+<tr><td data-l="Ukazovateľ">nerozpustené látky (NL)</td><td data-l="Ako">filtrácia, sušenie, váženie</td><td data-l="Jednotka">mg/l</td></tr>
+<tr><td data-l="Ukazovateľ">usaditeľné látky</td><td data-l="Ako">Imhoffov kužeľ</td><td data-l="Jednotka">ml/l</td></tr>
+<tr><td data-l="Ukazovateľ">rozpustené, celkové látky</td><td data-l="Ako">odparenie, váženie odparku</td><td data-l="Jednotka">mg/l</td></tr>
+<tr><td data-l="Ukazovateľ">elektrická vodivosť</td><td data-l="Ako">konduktometer</td><td data-l="Jednotka">mS/m</td></tr>
+</tbody></table></div>
+<div class="mem"><strong>Zapamätaj si</strong>Fyzikálne = <b>vidíš, cítiš, odvážiš</b> – bez chemickej reakcie.</div>
+</div></div><div class="fot"><p class="foh">Ako to vyzerá v skutočnosti</p><div class="fos"><figure class="fo" style="--r:1.447"><a class="fo-i" href="https://commons.wikimedia.org/wiki/File:ImhoffGlas.jpg" target="_blank" rel="noopener"><img src="https://upload.wikimedia.org/wikipedia/commons/0/03/ImhoffGlas.jpg" data-alt="https://commons.wikimedia.org/wiki/Special:FilePath/ImhoffGlas.jpg?width=960" alt="Kresba Imhoffovho kužeľa" loading="lazy" decoding="async"></a><a class="fo-fb" href="https://commons.wikimedia.org/wiki/File:ImhoffGlas.jpg" target="_blank" rel="noopener">Fotka sa tu nenačítala, otvoriť ju na Wikimedia Commons ↗</a><figcaption>Imhoffov kužeľ: po stanovenom čase usadzovania sa odčíta objem usadených látok v ml/l. <span class="fcr">Foto: Karl Imhoff · <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener license">CC BY-SA 3.0</a> · <a href="https://commons.wikimedia.org/wiki/File:ImhoffGlas.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></span></figcaption></figure></div></div></div></article>
+
+<article class="q" id="k14" data-t="chemicke ukazovatele bsk5 chsk cr toc dusik fosfor amoniak dusicnany ph rozpusteny kyslik nel ropne latky tenzidy tazke kovy aox chloridy sirany">
+<div class="qh"><span class="qn">14</span><h3>Chemické ukazovatele znečistenia odpadových vôd (min. 3)</h3><button type="button" class="kn" aria-pressed="false">Viem to</button></div>
+<button type="button" class="rv">Ukáž odpoveď</button>
+<div class="ans">
+<p class="sh"><b>BSK₅, CHSKCr a TOC</b> (organické znečistenie), <b>dusík a fosfor</b> (Ncelk, N-NH₄⁺, dusičnany, dusitany, Pcelk), <b>pH</b>, rozpustený kyslík, <b>NEL</b> (ropné látky), tuky, tenzidy, ťažké kovy, AOX, chloridy a sírany.</p>
+<div class="cols">
+<figure><div class="fig" data-d="k14"></div><figcaption>BSK₅ je časť organického znečistenia, ktorú baktérie rozložia za 5 dní. CHSK zachytí všetko, čo sa dá chemicky oxidovať, preto je vždy väčšia.</figcaption></figure>
+<div class="tx">
+<h4>Skupiny</h4>
+<ul>
+<li><b>Organické znečistenie:</b> BSK₅ (biochemická spotreba kyslíka za 5 dní), CHSKCr (chemická spotreba kyslíka dichrómanom), TOC (celkový organický uhlík).</li>
+<li><b>Nutrienty:</b> Ncelk, amoniakálny dusík N-NH₄⁺, dusičnany, dusitany, Pcelk. Spôsobujú eutrofizáciu tokov.</li>
+<li><b>Ostatné:</b> pH, rozpustený kyslík, NEL (ropné látky), tuky a oleje, tenzidy, ťažké kovy, AOX, chloridy, sírany.</li>
+</ul>
+<div class="mem"><strong>Zapamätaj si</strong><b>BSK₅ ≤ CHSK.</b> Dusík a fosfor = živiny pre riasy v toku.</div>
+</div></div><div class="fot"><p class="foh">Ako to vyzerá v skutočnosti</p><div class="fos"><figure class="fo" style="--r:0.723"><a class="fo-i" href="https://commons.wikimedia.org/wiki/File:BOD_Bottle.jpg" target="_blank" rel="noopener"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/BOD_Bottle.jpg/960px-BOD_Bottle.jpg" data-alt="https://commons.wikimedia.org/wiki/Special:FilePath/BOD_Bottle.jpg?width=960" alt="Sklenená fľaša na BSK so zátkou" loading="lazy" decoding="async"></a><a class="fo-fb" href="https://commons.wikimedia.org/wiki/File:BOD_Bottle.jpg" target="_blank" rel="noopener">Fotka sa tu nenačítala, otvoriť ju na Wikimedia Commons ↗</a><figcaption>Fľaša na stanovenie BSK₅ so zabrúsenou zátkou: vzorka sa uzavrie bez vzduchu a 5 dní sa inkubuje pri 20 °C v tme. <span class="fcr">Foto: Mameaw.piti · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener license">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:BOD_Bottle.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></span></figcaption></figure></div></div></div></article>
+
+<article class="q" id="k15" data-t="mechanicke procesy cistenia cov cesle sita lapak piesku lapak tukov odlucovac usadzovacia nadrz primarny kal vyrovnavacia nadrz">
+<div class="qh"><span class="qn">15</span><h3>Aké mechanické procesy čistenia sa využívajú na čistiarňach odpadových vôd? (min. 2)</h3><button type="button" class="kn" aria-pressed="false">Viem to</button></div>
+<button type="button" class="rv">Ukáž odpoveď</button>
+<div class="ans">
+<p class="sh"><b>Česlovanie a cedenie na sitách, lapanie piesku, lapanie tukov a ropných látok, usadzovanie</b> v usadzovacích nádržiach a <b>vyrovnávanie prietoku</b>, prípadne flotácia a filtrácia na dočistenie.</p>
+<div class="cols">
+<figure><div class="fig" data-d="k15"></div><figcaption>Mechanický stupeň: česle zachytia hrubé predmety, v lapáku piesku sa usadí piesok, tuky vyplávajú a v usadzovacej nádrži sa usadí primárny kal.</figcaption></figure>
+<div class="tx">
+<div class="tw2"><table class="stack"><thead><tr><th>Proces</th><th>Čo odstráni</th></tr></thead><tbody>
+<tr><td data-l="Proces">česle, sitá</td><td data-l="Odstráni">hrubé predmety, handry, plasty (zhrabky)</td></tr>
+<tr><td data-l="Proces">lapák piesku</td><td data-l="Odstráni">piesok a minerálne častice, ktoré by obrusovali čerpadlá</td></tr>
+<tr><td data-l="Proces">lapák tukov, odlučovač ropných látok</td><td data-l="Odstráni">tuky, oleje, ropné látky</td></tr>
+<tr><td data-l="Proces">usadzovacia nádrž</td><td data-l="Odstráni">usaditeľné organické látky (primárny kal)</td></tr>
+<tr><td data-l="Proces">vyrovnávacia nádrž</td><td data-l="Odstráni">vyrovná prietok a kvalitu</td></tr>
+</tbody></table></div>
+<div class="mem"><strong>Zapamätaj si</strong>Česle → lapák piesku → lapák tukov → usadzovacia nádrž.</div>
+</div></div><div class="fot"><p class="foh">Ako to vyzerá v skutočnosti</p><div class="fos"><figure class="fo" style="--r:0.749"><a class="fo-i" href="https://commons.wikimedia.org/wiki/File:Grobrechen_-_bar_screen_%2812359013735%29.jpg" target="_blank" rel="noopener"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Grobrechen_-_bar_screen_%2812359013735%29.jpg/960px-Grobrechen_-_bar_screen_%2812359013735%29.jpg" data-alt="https://commons.wikimedia.org/wiki/Special:FilePath/Grobrechen_-_bar_screen_%2812359013735%29.jpg?width=960" alt="Hrubé hrablice v žľabe na prítoku čistiarne" loading="lazy" decoding="async"></a><a class="fo-fb" href="https://commons.wikimedia.org/wiki/File:Grobrechen_-_bar_screen_%2812359013735%29.jpg" target="_blank" rel="noopener">Fotka sa tu nenačítala, otvoriť ju na Wikimedia Commons ↗</a><figcaption>Hrubé hrablice na prítoku ČOV Drážďany-Kaditz zachytia veľké plávajúce predmety. <span class="fcr">Foto: SuSanA Secretariat · <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener license">CC BY 2.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Grobrechen_-_bar_screen_%2812359013735%29.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></span></figcaption></figure><figure class="fo" style="--r:1.411"><a class="fo-i" href="https://commons.wikimedia.org/wiki/File:Dorr_sandtrap.jpg" target="_blank" rel="noopener"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Dorr_sandtrap.jpg/960px-Dorr_sandtrap.jpg" data-alt="https://commons.wikimedia.org/wiki/Special:FilePath/Dorr_sandtrap.jpg?width=960" alt="Kruhový lapák piesku" loading="lazy" decoding="async"></a><a class="fo-fb" href="https://commons.wikimedia.org/wiki/File:Dorr_sandtrap.jpg" target="_blank" rel="noopener">Fotka sa tu nenačítala, otvoriť ju na Wikimedia Commons ↗</a><figcaption>Lapák piesku typu Dorr (ČOV Huldenberg, Belgicko): piesok sa usadí, ľahšie organické látky odtečú ďalej. <span class="fcr">Foto: Annabel · <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener license">CC BY-SA 3.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Dorr_sandtrap.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></span></figcaption></figure></div></div></div></article>
+
+<article class="q" id="k16" data-t="fyzikalno chemicke chemicke procesy cov zrazanie fosforu predzrazanie simultanne dozrazanie koagulacia flokulacia neutralizacia oxidacia redukcia dezinfekcia uv chlor ozon adsorpcia ionova vymena stripovanie">
+<div class="qh"><span class="qn">16</span><h3>Aké fyzikálno-chemické a chemické procesy čistenia sa využívajú na čistiarňach odpadových vôd? (min. 2)</h3><button type="button" class="kn" aria-pressed="false">Viem to</button></div>
+<button type="button" class="rv">Ukáž odpoveď</button>
+<div class="ans">
+<p class="sh"><b>Chemické zrážanie fosforu</b> soľami Fe alebo Al, <b>koagulácia a flokulácia</b>, <b>neutralizácia</b>, <b>oxidácia a redukcia</b>, <b>dezinfekcia</b> (chlór, UV, ozón), <b>adsorpcia</b> na aktívnom uhlí, <b>ionová výmena</b>, membrány a stripovanie amoniaku.</p>
+<div class="cols">
+<figure><div class="fig" data-d="k16"></div><figcaption>Tri miesta dávkovania zrážadla na fosfor, reakcia zrážania a stupnica pH pri neutralizácii.</figcaption></figure>
+<div class="tx">
+<ul>
+<li><b>Chemické zrážanie fosforu</b> soľami Fe³⁺ alebo Al³⁺: predzrážanie, simultánne zrážanie v aktivácii, dozrážanie.</li>
+<li><b>Koagulácia a flokulácia</b> jemných a koloidných látok.</li>
+<li><b>Neutralizácia</b> – úprava pH kyslých alebo zásaditých vôd.</li>
+<li><b>Oxidácia a redukcia</b> – napr. kyanidy, chróm VI v priemyselných vodách.</li>
+<li><b>Dezinfekcia odtoku</b> – chlór, UV žiarenie, ozón.</li>
+<li><b>Adsorpcia</b> na aktívnom uhlí, <b>ionová výmena</b>, membránové procesy, stripovanie amoniaku.</li>
+</ul>
+<div class="mem"><strong>Zapamätaj si</strong>Fosfor sa zráža <b>pred, počas alebo po</b> biológii (predzrážanie, simultánne, dozrážanie).</div>
+</div></div><div class="fot"><p class="foh">Ako to vyzerá v skutočnosti</p><div class="fos"><figure class="fo" style="--r:1.333"><a class="fo-i" href="https://commons.wikimedia.org/wiki/File:L%C3%A1mpara_ultravioleta_industrial_para_purificaci%C3%B3n_de_agua_04.jpg" target="_blank" rel="noopener"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/L%C3%A1mpara_ultravioleta_industrial_para_purificaci%C3%B3n_de_agua_04.jpg/960px-L%C3%A1mpara_ultravioleta_industrial_para_purificaci%C3%B3n_de_agua_04.jpg" data-alt="https://commons.wikimedia.org/wiki/Special:FilePath/L%C3%A1mpara_ultravioleta_industrial_para_purificaci%C3%B3n_de_agua_04.jpg?width=960" alt="Priemyselná UV lampa" loading="lazy" decoding="async"></a><a class="fo-fb" href="https://commons.wikimedia.org/wiki/File:L%C3%A1mpara_ultravioleta_industrial_para_purificaci%C3%B3n_de_agua_04.jpg" target="_blank" rel="noopener">Fotka sa tu nenačítala, otvoriť ju na Wikimedia Commons ↗</a><figcaption>Priemyselná UV lampa na dezinfekciu vody: UV-C žiarenie poškodí DNA mikroorganizmov a do vody sa nepridáva chemikália. <span class="fcr">Foto: Isaacvp · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener license">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:L%C3%A1mpara_ultravioleta_industrial_para_purificaci%C3%B3n_de_agua_04.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></span></figcaption></figure></div></div></div></article>
+
+<article class="q" id="k17" data-t="zahustenie odvodnenie kalu rozdiel susina volna voda viazana voda kolac cerpatelny gravitacny zahustovac odstredivka lis">
+<div class="qh"><span class="qn">17</span><h3>Aký je rozdiel medzi zahustením a odvodnením kalu?</h3><button type="button" class="kn" aria-pressed="false">Viem to</button></div>
+<button type="button" class="rv">Ukáž odpoveď</button>
+<div class="ans">
+<p class="sh"><b>Zahustenie</b> odstráni <b>voľnú vodu</b> – kal zostane <b>tekutý a čerpateľný</b> (asi 3–8 % sušiny), robí sa pred stabilizáciou. <b>Odvodnenie</b> odstráni aj časť <b>viazanej vody</b> – vznikne <b>pevný koláč</b> (asi 18–35 % sušiny), robí sa po stabilizácii.</p>
+<div class="cols">
+<figure><div class="fig" data-d="k17"></div><figcaption>Posuň sušinu: tá istá 1 t sušiny zaberá pri 1 % až 100 m³, pri 25 % už len 4 m³.</figcaption></figure>
+<div class="tx">
+<div class="tw2"><table class="stack"><thead><tr><th></th><th>Zahustenie</th><th>Odvodnenie</th></tr></thead><tbody>
+<tr><td data-l="">odstraňuje</td><td data-l="Zahustenie">voľnú vodu</td><td data-l="Odvodnenie">aj časť viazanej vody</td></tr>
+<tr><td data-l="">sušina</td><td data-l="Zahustenie">z 0,5–1 % na 3–8 %</td><td data-l="Odvodnenie">18–35 %, kalolisy až 40 %</td></tr>
+<tr><td data-l="">kal je</td><td data-l="Zahustenie">tekutý, čerpateľný</td><td data-l="Odvodnenie">pevný koláč, rýpateľný</td></tr>
+<tr><td data-l="">v linke</td><td data-l="Zahustenie">pred stabilizáciou</td><td data-l="Odvodnenie">po stabilizácii</td></tr>
+<tr><td data-l="">zariadenia</td><td data-l="Zahustenie">gravitačné zahusťovače, flotácia, pásové a bubnové zahusťovače</td><td data-l="Odvodnenie">odstredivky, pásové, komorové a skrutkové lisy, kalové polia</td></tr>
+</tbody></table></div>
+<div class="mem"><strong>Zapamätaj si</strong>Zahustenie = <b>stále tekutý</b>. Odvodnenie = <b>koláč</b>.</div>
+</div></div></div></article>
+
+<article class="q" id="k18" data-t="mala cov 1000 eo studena vyhrievana anaerobna stabilizacia imhoffova nadrz stiepna nadrz vyhnivanie mezofilne bioplyn aerobna stabilizacia">
+<div class="qh"><span class="qn">18</span><h3>Na malej ČOV do 1000 EO využijeme studenú alebo vyhrievanú anaeróbnu stabilizáciu?</h3><button type="button" class="kn" aria-pressed="false">Viem to</button></div>
+<button type="button" class="rv">Ukáž odpoveď</button>
+<div class="ans">
+<p class="sh"><b>Studenú (nevyhrievanú).</b> Vyhrievané vyhnívanie (mezofilné, asi 33–38 °C) s plynovým hospodárstvom sa oplatí až na veľkých ČOV. Na malej ČOV sa kal stabilizuje studenou anaeróbnou stabilizáciou (napr. Imhoffova nádrž), najčastejšie však <b>aeróbne v aktivácii</b> s predĺženou aeráciou.</p>
+<div class="cols">
+<figure><div class="fig" data-d="k18"></div><figcaption>Imhoffova nádrž: hore sa kal usadí, štrbinou skĺzne do vyhnívacieho priestoru a plyn uniká bokom, mimo usadzovacieho žľabu.</figcaption></figure>
+<div class="tx">
+<ul>
+<li><b>Studená stabilizácia:</b> pri teplote okolia, bez ohrevu; kal sa zdržiava rádovo mesiace. Jednoduchá a lacná prevádzka.</li>
+<li><b>Vyhrievaná stabilizácia:</b> vyhnívacie nádrže, ohrev, miešanie a plynové hospodárstvo; bioplyn sa využije na teplo a elektrinu. Investícia a obsluha sa vyplatia až pri veľkých ČOV, rádovo desaťtisíce EO.</li>
+</ul>
+<div class="mem"><strong>Zapamätaj si</strong>Malá ČOV = <b>studená</b>. Vyhrievaná + bioplyn = <b>veľká ČOV</b>.</div>
+</div></div><div class="fot"><p class="foh">Ako to vyzerá v skutočnosti</p><div class="fos"><figure class="fo" style="--r:0.75"><a class="fo-i" href="https://commons.wikimedia.org/wiki/File:Imhoff_tank_%285547295318%29.jpg" target="_blank" rel="noopener"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Imhoff_tank_%285547295318%29.jpg/960px-Imhoff_tank_%285547295318%29.jpg" data-alt="https://commons.wikimedia.org/wiki/Special:FilePath/Imhoff_tank_%285547295318%29.jpg?width=960" alt="Rozostavaná Imhoffova nádrž" loading="lazy" decoding="async"></a><a class="fo-fb" href="https://commons.wikimedia.org/wiki/File:Imhoff_tank_%285547295318%29.jpg" target="_blank" rel="noopener">Fotka sa tu nenačítala, otvoriť ju na Wikimedia Commons ↗</a><figcaption>Imhoffova nádrž vo výstavbe vo vidieckej oblasti Peru, jednoduché zariadenie pre malé obce. <span class="fcr">Foto: SuSanA Secretariat · <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener license">CC BY 2.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Imhoff_tank_%285547295318%29.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></span></figcaption></figure></div></div></div></article>
+
+<article class="q" id="k19" data-t="parametre kalove hospodarstvo vystup vyuzitie kalu susina organicky podiel ph ziviny tazke kovy patogeny aox pcb pau vyhrevnost aplikacia do pody zakon 188/2003">
+<div class="qh"><span class="qn">19</span><h3>Aké parametre monitorujeme na výstupe z kalového hospodárstva s ohľadom na následné využitie kalu?</h3><button type="button" class="kn" aria-pressed="false">Viem to</button></div>
+<button type="button" class="rv">Ukáž odpoveď</button>
+<div class="ans">
+<p class="sh"><b>Sušinu a množstvo kalu, stupeň stabilizácie (organický podiel), pH, živiny (N, P, K, Ca, Mg), rizikové prvky (ťažké kovy), organické polutanty (AOX, PCB, PAU) a mikrobiologické ukazovatele.</b> Pri spaľovaní aj výhrevnosť.</p>
+<div class="cols">
+<figure><div class="fig" data-d="k19"></div><figcaption>Čo rozhoduje pri jednotlivých spôsoboch využitia kalu.</figcaption></figure>
+<div class="tx">
+<ul>
+<li><b>sušina</b> (obsah vody) a množstvo kalu</li>
+<li><b>stupeň stabilizácie</b>: podiel organických látok v sušine (strata žíhaním), pH</li>
+<li><b>živiny</b>: N, P, K, Ca, Mg – hnojivová hodnota</li>
+<li><b>ťažké kovy</b>: As, Cd, Cr, Cu, Hg, Ni, Pb, Zn</li>
+<li><b>organické polutanty</b>: AOX, PCB, PAU</li>
+<li><b>mikrobiológia</b>: termotolerantné koliformné baktérie, enterokoky, salmonely (hygienizácia)</li>
+<li>pri energetickom využití <b>výhrevnosť</b></li>
+</ul>
+<p class="note">Pri aplikácii do pôdy platia limity zákona č. 188/2003 Z. z. o aplikácii čistiarenského kalu a dnových sedimentov do pôdy; sleduje sa aj samotná pôda.</p>
+<div class="mem"><strong>Zapamätaj si</strong>Kal do pôdy: <b>živiny áno, ťažké kovy a patogény pod limitom</b>.</div>
+</div></div></div></article>
+
+<article class="q" id="k20" data-t="odvodnenie kalu kalove pole lagúna trstinove pole solarne susenie odstredivka dekantacna pasovy lis komorovy kalolis membranovy skrutkovy lis kondicionacia polyelektrolyt">
+<div class="qh"><span class="qn">20</span><h3>Akým spôsobom je možné odvodniť kal?</h3><button type="button" class="kn" aria-pressed="false">Viem to</button></div>
+<button type="button" class="rv">Ukáž odpoveď</button>
+<div class="ans">
+<p class="sh"><b>Prirodzene</b> – kalové polia, lagúny, trstinové polia, solárne sušenie. <b>Strojne</b> – <b>odstredivky, pásové lisy, komorové (membránové) kalolisy a skrutkové lisy</b>. Pred strojným odvodnením sa kal <b>kondicionuje</b> (polyelektrolyt, vápno, FeCl₃).</p>
+<div class="cols">
+<figure><div class="fig" data-d="k20"></div><figcaption>Kalové pole odvodňuje drenáž a výpar. Odstredivka oddelí kal odstredivou silou, pásový lis ho stláča medzi pásmi, komorový kalolis medzi filtračnými doskami.</figcaption></figure>
+<div class="tx">
+<ul>
+<li><b>Prirodzené:</b> kalové polia (drenáž a výpar), kalové lagúny, trstinové kalové polia, solárne sušenie v skleníkoch.</li>
+<li><b>Strojné:</b> dekantačné odstredivky, pásové lisy, komorové a membránové kalolisy, skrutkové lisy; historicky vákuové filtre.</li>
+<li><b>Kondicionácia</b> pred odvodnením: polyelektrolyt, prípadne vápno alebo FeCl₃.</li>
+<li>Po odvodnení môže nasledovať tepelné sušenie alebo spaľovanie.</li>
+</ul>
+<div class="mem"><strong>Zapamätaj si</strong>Strojne: <b>odstredivka, pásový lis, kalolis</b>. Prirodzene: <b>kalové pole</b>.</div>
+</div></div><div class="fot"><p class="foh">Ako to vyzerá v skutočnosti</p><div class="fos"><figure class="fo" style="--r:1.333"><a class="fo-i" href="https://commons.wikimedia.org/wiki/File:Belt_filter_press_-_Blue_Plains_WWTP_-_2016.jpg" target="_blank" rel="noopener"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Belt_filter_press_-_Blue_Plains_WWTP_-_2016.jpg/960px-Belt_filter_press_-_Blue_Plains_WWTP_-_2016.jpg" data-alt="https://commons.wikimedia.org/wiki/Special:FilePath/Belt_filter_press_-_Blue_Plains_WWTP_-_2016.jpg?width=960" alt="Pásový lis na odvodnenie kalu" loading="lazy" decoding="async"></a><a class="fo-fb" href="https://commons.wikimedia.org/wiki/File:Belt_filter_press_-_Blue_Plains_WWTP_-_2016.jpg" target="_blank" rel="noopener">Fotka sa tu nenačítala, otvoriť ju na Wikimedia Commons ↗</a><figcaption>Pásový lis na ČOV Blue Plains (Washington, D.C.): kal sa lisuje medzi dvoma filtračnými pásmi. <span class="fcr">Foto: Moreau1 · voľné dielo (public domain) · <a href="https://commons.wikimedia.org/wiki/File:Belt_filter_press_-_Blue_Plains_WWTP_-_2016.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></span></figcaption></figure><figure class="fo" style="--r:1.333"><a class="fo-i" href="https://commons.wikimedia.org/wiki/File:Sludge_drying_bed_%286558666671%29.jpg" target="_blank" rel="noopener"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Sludge_drying_bed_%286558666671%29.jpg/960px-Sludge_drying_bed_%286558666671%29.jpg" data-alt="https://commons.wikimedia.org/wiki/Special:FilePath/Sludge_drying_bed_%286558666671%29.jpg?width=960" alt="Kalové polia vo výstavbe" loading="lazy" decoding="async"></a><a class="fo-fb" href="https://commons.wikimedia.org/wiki/File:Sludge_drying_bed_%286558666671%29.jpg" target="_blank" rel="noopener">Fotka sa tu nenačítala, otvoriť ju na Wikimedia Commons ↗</a><figcaption>Kalové polia so štrkovým filtrom vo výstavbe: prirodzené odvodnenie kalu priesakom a odparom. <span class="fcr">Foto: SuSanA Secretariat · <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener license">CC BY 2.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Sludge_drying_bed_%286558666671%29.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></span></figcaption></figure></div></div></div></article>
+
+</div>
+</section>
+</main>
+<footer class="wrap foot">
+<p>Odpovede vychádzajú z otázok na skúšku Zásobovanie a odkanalizovanie KKP 2026/2027 a z podkladov k cvičeniam (potreba vody, vodný zdroj, vodojem, stokovanie). Hodnoty označené ako ilustračné slúžia len na vysvetlenie princípu. Údaje s poznámkou „over v prednáške“ sa v literatúre líšia.</p>
+<p>Fotografie pochádzajú z Wikimedia Commons. Autor a licencia sú uvedené pri každej fotke, kliknutím sa otvorí jej stránka. Ak sa fotka nezobrazí, ostane namiesto nej odkaz.</p>
+<p>Označenie zvládnutých otázok a zvolený režim sa ukladajú len v tomto prehliadači.</p>
+</footer>
+<script src="core.js"></script>
+<script src="voda1.js"></script>
+<script src="voda2.js"></script>
+<script src="kanal1.js"></script>
+<script src="kanal2.js"></script>
+</body>
+</html>
